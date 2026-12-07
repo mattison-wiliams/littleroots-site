@@ -80,7 +80,7 @@
 
       <h2>What we&rsquo;re still working on</h2>
       <ul>
-        <li>Our sign-up forms are made by Jotform, and we have its accessibility setting turned on for all of them. We can&rsquo;t control everything about how they work, so if a form gives you trouble, email us and we&rsquo;ll send you the form to fill out.</li>
+        <li>Our trial class and enrollment forms are made by Jotform, and we have its accessibility setting turned on for both. We can&rsquo;t control everything about how they work, so if one gives you trouble, email us and we&rsquo;ll send you the form to fill out. The email list sign-up at the bottom of each page is built into our site, with a label on each box, and works with a keyboard.</li>
         <li>Our one-page <a href="/Little-Roots-Calendar-2026-2027.pdf" target="_blank">2026 to 2027 calendar<span class="sr-only"> (opens in new tab)</span></a> is a PDF, and some screen readers may not read it well. The important dates are also in our <a href="/faq.html#important-dates">FAQ</a>. For any others, email us and we&rsquo;ll send them another way.</li>
       </ul>
 
@@ -98,8 +98,21 @@
       <p class="footer-tagline">See you in the forest.</p>
       <p class="footer-details">Wednesdays &middot; 9:30&ndash;11:00 AM &middot; McCollum Park, Everett, WA</p>
       <div class="footer-signup">
-        <p>Want news about openings and new classes?</p>
-        <a href="https://form.jotform.com/262151832764054" class="btn btn-light" target="_blank" rel="noopener">Join our email list<span class="sr-only"> (opens in new tab)</span></a>
+        <p id="signup-heading">Want news about openings and new classes?</p>
+        <form class="signup-form" name="email-list" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="signup-heading">
+          <input type="hidden" name="form-name" value="email-list">
+          <p hidden><label>Leave this empty if you are a person <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="signup-field">
+            <label for="signup-name">Your name</label>
+            <input type="text" id="signup-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="signup-field">
+            <label for="signup-email">Your email</label>
+            <input type="email" id="signup-email" name="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-light">Join our email list</button>
+        </form>
+        <p class="signup-status" role="status"></p>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="/">Home</a>
@@ -133,5 +146,6 @@
     });
   </script>
 
+  <script src="/js/signup.js" defer></script>
 </body>
 </html>
