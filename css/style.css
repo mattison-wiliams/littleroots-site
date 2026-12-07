@@ -2236,11 +2236,6 @@ img {
   margin-bottom: 14px;
 }
 
-.footer-signup .btn-light {
-  font-size: 1rem;
-  padding: 12px 30px;
-}
-
 /* Email list form in the footer */
 .signup-form {
   display: flex;
@@ -2282,6 +2277,8 @@ img {
 
 .signup-form .btn {
   min-height: 52px;
+  padding: 12px 30px;
+  font-size: 1rem;
 }
 
 .signup-form .btn:disabled {
