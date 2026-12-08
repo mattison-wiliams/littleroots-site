@@ -44,6 +44,7 @@ Simple static HTML/CSS site hosted on Netlify. Netlify publishes whatever is on 
 - The owner compared her policies with another forest school's handbook. Her wording must stay her own: never copy their sentences or rules. Her handbook risky play and risk assessment sections are hers, do not rewrite them. The FAQ answers on risky play, ticks, and bees and wasps are short summaries of her handbook plus Washington State Department of Health tick advice.
 - Handbook edits are done directly in the PDF, keeping it tagged for screen readers. The font in the PDF only has the letters already used, so a new word with a missing letter needs rewording.
 - The owner carries specialized tick removal tweezers to class. The FAQ tick answer and handbook page 16 say so.
+- Do not put the exact meeting spot or its directions in the handbook or on the website, for safety. Exact directions go in the welcome email and the emergency plan, and the handbook only says they are in the plan. Handbook page 14 has the red ribbon boundary and the plan for a child who can't be found (one adult watches the parking lot exits, one adult down each of the two paths, everyone else stays put, call 911 after 2 minutes). The emergency room is Providence Everett Emergency Services at 1700 13th St (checked December 8, 2026 on Providence's site). The head count line was taken out of the Nature Walks precautions because the owner doesn't do one.
 - The handbook Crown Celebrations list keeps November 18 on purpose (it shows the yearly cycle). Do not remove it.
 
 ## Writing tells to avoid
