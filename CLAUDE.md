@@ -37,6 +37,14 @@ Simple static HTML/CSS site hosted on Netlify. Netlify publishes whatever is on 
 - Do not mention the preschool plans anywhere on the site. They are not public yet.
 - The header name is "Little Roots School" on purpose, ahead of a planned preschool rebrand. Do not flag it as inconsistent with "Little Roots Forest School" elsewhere.
 
+## Weather and safety wording (December 8, 2026)
+
+- Cancel and change-of-plans rules: lightning or thunder (cancel, or head out early if it starts in class), hail, AQI 101 or higher, heat index 100°F or higher (cancel or shorten), wind chill 20°F or colder (cancel or shorten), steady wind 25 mph or more for an hour or longer during class (cancel), gusts forecast 35 mph or higher (cancel or change plans), heavy snow or ice, Everett Public Schools closed "for weather" (not "for snow or ice", so holiday closures don't confuse people). Notice by 7 AM at the latest. Makeups are free "whenever we can", not guaranteed. The owner does not want a rule to always skip the nature walk, she decides by what the forest is doing.
+- These rules are a table in the FAQ (`#when-we-cancel`) and on handbook page 19. Keep the two in sync. The handbook table is a real tagged table so screen readers can read it.
+- The owner compared her policies with another forest school's handbook. Her wording must stay her own: never copy their sentences or rules. Her handbook risky play and risk assessment sections are hers, do not rewrite them. The FAQ answers on risky play, ticks, and bees and wasps are short summaries of her handbook plus Washington State Department of Health tick advice.
+- Handbook edits are done directly in the PDF, keeping it tagged for screen readers. The font in the PDF only has the letters already used, so a new word with a missing letter needs rewording.
+- The handbook Crown Celebrations list keeps November 18 on purpose (it shows the yearly cycle). Do not remove it.
+
 ## Writing tells to avoid
 
 The owner dislikes these AI writing habits. Avoid them in site text and in anything written for the owner (emails, captions, drafts).
