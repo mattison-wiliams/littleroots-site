@@ -43,6 +43,7 @@ Simple static HTML/CSS site hosted on Netlify. Netlify publishes whatever is on 
 - These rules are a table in the FAQ (`#when-we-cancel`) and on handbook page 19. Keep the two in sync. The handbook table is a real tagged table so screen readers can read it.
 - The owner compared her policies with another forest school's handbook. Her wording must stay her own: never copy their sentences or rules. Her handbook risky play and risk assessment sections are hers, do not rewrite them. The FAQ answers on risky play, ticks, and bees and wasps are short summaries of her handbook plus Washington State Department of Health tick advice.
 - Handbook edits are done directly in the PDF, keeping it tagged for screen readers. The font in the PDF only has the letters already used, so a new word with a missing letter needs rewording.
+- The owner carries specialized tick removal tweezers to class. The FAQ tick answer and handbook page 16 say so.
 - The handbook Crown Celebrations list keeps November 18 on purpose (it shows the yearly cycle). Do not remove it.
 
 ## Writing tells to avoid
