@@ -1614,6 +1614,22 @@ img {
   margin-top: 12px;
 }
 
+/* FAQ: bulleted list inside an answer (same text size as the answer paragraphs) */
+.faq-answer .faq-answer-list {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 12px 0;
+}
+
+.faq-answer-list li {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.faq-answer-list li + li {
+  margin-top: 6px;
+}
+
 /* FAQ: when we cancel (table) */
 .faq-answer .cancel-table {
   width: 100%;

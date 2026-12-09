@@ -275,10 +275,12 @@
           <summary class="faq-question">What if my child&rsquo;s health makes some weather unsafe for them?</summary>
           <div class="faq-answer">
             <p>If your child has a medical condition that makes some weather unsafe for them, you can get a credit for the classes they miss because of it.</p>
-            <p>Let me know before class that morning that you&rsquo;re staying home because of the condition.</p>
-            <p>Each missed class is a $24 credit toward your next month&rsquo;s tuition. On a term or year pass? Your credit comes off your next pass.</p>
-            <p>Regular sick days, travel, and schedule conflicts aren&rsquo;t credited, same as for every family.</p>
-            <p>I may ask for a note from your child&rsquo;s doctor.</p>
+            <ul class="faq-answer-list">
+              <li>Let me know before class that morning that you&rsquo;re staying home because of the condition.</li>
+              <li>Each missed class is a $24 credit toward your next month&rsquo;s tuition. On a term pass? Your credit comes off your next pass.</li>
+              <li>Regular sick days, travel, and schedule conflicts aren&rsquo;t credited, same as for every family.</li>
+              <li>I may ask for a note from your child&rsquo;s doctor.</li>
+            </ul>
             <p>If this applies to your family, reach out and we&rsquo;ll figure out what works.</p>
           </div>
         </details>
@@ -288,6 +290,7 @@
           <div class="faq-answer">
             <p><strong>Monthly subscription ($99 a month):</strong> Your enrollment is a rolling monthly subscription. Once you&rsquo;re in, you&rsquo;re in! You can cancel anytime with two weeks&rsquo; notice before your next billing date, which is the 1st of each month. Class costs stay the same whether or not your child is there, so partial months and missed sessions aren&rsquo;t refunded.</p>
             <p><strong>Term pass ($229 Winter, $269 other terms):</strong> Nonrefundable. The pass is a discounted price for the whole term, so missed sessions and leaving partway through aren&rsquo;t refunded.</p>
+            <p><strong>Medical credit:</strong> If a medical condition makes some weather unsafe for your child, you can get a credit for the classes they miss because of it. See the question just above.</p>
             <p>If Little Roots cancels a session due to weather or safety, we&rsquo;ll make it up for free whenever we can.</p>
           </div>
         </details>
@@ -633,7 +636,7 @@
       if (target && target.classList.contains('faq-item')) {
         const answer = target.querySelector('.faq-answer');
         target.open = true;
-        answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.style.maxHeight = 'none';
         answer.style.opacity = '1';
         answer.style.paddingBottom = '20px';
         setTimeout(() => {
