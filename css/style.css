@@ -4294,3 +4294,11 @@ summary.gear-start-callout-title::after {
     aspect-ratio: auto;
   }
 }
+@media (min-width: 760px) {
+  .register-card--photo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .register-card--photo .register-card-photo {
+    object-position: 80% center;
+  }
+}
