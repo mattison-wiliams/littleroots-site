@@ -4187,3 +4187,43 @@ summary.gear-start-callout-title::after {
 .payment-option h3 {
   font-size: 1.55rem;
 }
+/* Enroll page: photos in the trial card and the Pack your bag step */
+.register-card-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.register-steps .step-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 300px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 85%;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+@media (min-width: 760px) {
+  .register-card--photo {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .register-card--photo .register-card-photo {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0;
+  }
+  .register-card--photo .register-steps-title,
+  .register-card--photo .register-steps-intro {
+    text-align: left;
+  }
+  .register-card--photo .register-trial {
+    text-align: left;
+  }
+}
