@@ -4123,3 +4123,67 @@ summary.gear-start-callout-title::after {
 .a11y-content li {
   margin-bottom: 8px;
 }
+
+/* Enroll page: trial and enroll cards, lighter jump button, tighter spacing (December 2026) */
+.register-jump {
+  margin-bottom: 36px;
+}
+.register-jump .register-jump-btn {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  color: var(--forest-green);
+}
+.register-jump .register-jump-btn:hover {
+  color: var(--cream);
+}
+.register-card {
+  background-color: var(--sage-light);
+  border-radius: 14px;
+  padding: 34px 32px;
+  margin-bottom: 36px;
+}
+.register-card .register-steps-title {
+  margin-bottom: 12px;
+}
+.register-card .register-steps-intro {
+  margin-bottom: 24px;
+}
+.register-card--enroll {
+  border: 2px solid var(--forest-green);
+  margin-bottom: 0;
+}
+.register-card .step-small {
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+  color: var(--sage-text);
+}
+.register-section-tight {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.register-section-tight .register-after-title {
+  margin-top: 24px;
+}
+.register-section-tight:last-of-type {
+  padding-bottom: 56px;
+}
+@media (max-width: 600px) {
+  .register-card {
+    padding: 28px 20px;
+  }
+  .register-jump .register-jump-btn {
+    padding: 12px 20px;
+  }
+}
+/* Enroll page: small Caveat headings were hard to read, so they're a little bigger */
+.register-steps h3 {
+  font-size: 1.45rem;
+  margin: 0 0 4px;
+}
+.pay-card h3 {
+  font-size: 1.6rem;
+}
+.payment-option h3 {
+  font-size: 1.55rem;
+}
