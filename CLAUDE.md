@@ -28,6 +28,9 @@ Simple static HTML/CSS site hosted on Netlify. Netlify publishes whatever is on 
 - November 22, 2026: the homepage tuition box has a line under the price: "December is $74 because we have three classes. See why" (links to the December box on the Enroll page). Remove it in early January 2027, when monthly is back to $99.
 - Monthly tuition bills on the 1st of each month.
 - Babies under 12 months: $49 a month when joining on their own, free with a paid sibling (FAQ).
+- December 10, 2026: babies 12 months and older who come with a sibling are $49 a month, even if they'd ride in a carrier (the owner says they're ready to play with their peers). The FAQ "Can I bring my baby?" answer says so.
+- December 10, 2026: the FAQ has a medical credit question (`#medical-credit`) right after "What if we miss a week?": $24 credit per class missed because a medical condition makes some weather unsafe, term pass credit comes off the next pass. There is no year pass, so do not mention one. The missed-week answer and the refund answer ("Medical credit:" line) point to it.
+- Bug spray and sunscreen wording: say "apply before you arrive", not "if you use" (owner's choice, December 10, 2026).
 - Use "a month" for prices (for example "$99 a month"), not "/month" or "per month".
 - Ages are written "ages 1 to 3".
 - Grade ranges are written "K to 8" (also "K to 5", "K to 3", and so on) to stay consistent across the site, even though "K-8" isn't against the style rules.
