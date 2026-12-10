@@ -4227,3 +4227,70 @@ summary.gear-start-callout-title::after {
     text-align: left;
   }
 }
+/* Enroll page: photos run to the edge of their cards (December 10, 2026) */
+.register-card--photo {
+  padding: 0;
+  overflow: hidden;
+}
+.register-card--photo .register-card-photo {
+  border-radius: 0;
+  aspect-ratio: 3 / 2;
+  object-position: center 40%;
+  margin: 0;
+}
+.register-card--photo .register-card-body {
+  padding: 28px 20px 32px;
+}
+.register-steps .step--photo {
+  flex-wrap: wrap;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.register-steps .step--photo > div:not(.step-photo-wrap) {
+  flex: 1 1 0;
+}
+.register-steps .step-photo-wrap {
+  flex: 0 0 calc(100% + 40px);
+  margin: 6px -20px 0;
+}
+.register-steps .step--photo .step-photo {
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: 4 / 3;
+  object-position: 45% 80%;
+}
+@media (min-width: 760px) {
+  .register-card--photo {
+    gap: 0;
+    align-items: stretch;
+  }
+  .register-card--photo .register-card-photo {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 400px;
+    object-position: center;
+  }
+  .register-card--photo .register-card-body {
+    align-self: center;
+    padding: 36px 36px 36px 40px;
+  }
+  .register-steps .step--photo {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 20px;
+  }
+  .register-steps .step-photo-wrap {
+    position: relative;
+    flex: 0 0 32%;
+    margin: -20px -20px -20px 4px;
+    min-height: 220px;
+  }
+  .register-steps .step--photo .step-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
