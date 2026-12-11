@@ -3889,6 +3889,14 @@ summary.gear-start-callout-title::after {
   grid-row: 2;
   padding: 0 4px;
 }
+/* on computers the themes list can't be closed (a script adds this class),
+   so it doesn't show the + or act like a button */
+.register-themes.is-always-open > .faq-question {
+  cursor: default;
+}
+.register-themes.is-always-open > .faq-question::after {
+  content: none;
+}
 .enroll-extras .register-themes {
   max-width: none;
   margin: 0 0 20px;

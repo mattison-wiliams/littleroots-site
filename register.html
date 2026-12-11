@@ -249,8 +249,19 @@
     document.querySelectorAll('a[href="#themes"]').forEach((link) => {
       link.addEventListener('click', () => { themes.open = true; });
     });
-    // on computers the themes list starts open, so it fills the space next to "Planning ahead?"
-    if (location.hash === '#themes' || window.matchMedia('(min-width: 900px)').matches) themes.open = true;
+    // on computers the themes list is always open (it fills the space next to "Planning ahead?"),
+    // and on phones it opens with a tap
+    const themesSummary = themes.querySelector('summary');
+    const wide = window.matchMedia('(min-width: 900px)');
+    const fitThemes = () => {
+      if (wide.matches) themes.open = true;
+      themes.classList.toggle('is-always-open', wide.matches);
+      themesSummary.tabIndex = wide.matches ? -1 : 0;
+    };
+    fitThemes();
+    wide.addEventListener('change', fitThemes);
+    themesSummary.addEventListener('click', (e) => { if (wide.matches) e.preventDefault(); });
+    if (location.hash === '#themes') themes.open = true;
   </script>
 
   <script src="/js/signup.js" defer></script>
