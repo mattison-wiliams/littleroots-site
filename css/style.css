@@ -3756,14 +3756,6 @@ summary.gear-start-callout-title::after {
 .enroll-card--enroll {
   border: 2px solid var(--forest-green);
 }
-.enroll-card-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 12 / 5;
-  object-fit: cover;
-  object-position: center 40%;
-}
 .enroll-card-body {
   padding: 22px 30px 28px;
   display: flex;
@@ -3866,16 +3858,6 @@ summary.gear-start-callout-title::after {
     gap: 10px;
   }
 }
-/* On computers the trial photo sits under the text and fills the card, so both
-   headings line up and both buttons show on the first screen */
-@media (min-width: 900px) {
-  .enroll-card--trial .enroll-card-photo {
-    flex: 1 1 0;
-    min-height: 220px;
-    height: auto;
-    aspect-ratio: auto;
-  }
-}
 @media (max-width: 899px) {
   .enroll-facts {
     grid-template-columns: 1fr 1fr;
@@ -3937,9 +3919,6 @@ summary.gear-start-callout-title::after {
   }
   .enroll-choices {
     padding-top: 24px;
-  }
-  .enroll-card-photo {
-    aspect-ratio: 3 / 2;
   }
   .enroll-card-body {
     padding: 22px 20px 26px;
