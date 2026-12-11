@@ -57,7 +57,7 @@ Simple static HTML/CSS site hosted on Netlify. Netlify publishes whatever is on 
 - Needs `STRIPE_SECRET_KEY` in Netlify environment variables: a Stripe restricted key with only "Checkout Sessions: Write". Netlify only picks it up on the next publish.
 - Update `NO_CLASS_DATES` in the function when a new school year calendar comes out (2026 to 2027 is only December 23 and 30).
 - The Claude Stripe connector can read the live account and write only in test mode (live writes were refused December 11). Test changes in test mode first.
-- December pricing: automatic billing charges $99 on December 1, but December is $74. Each November, remind the owner to take $25 off December for monthly families (for example a one-time $25 coupon on each subscription).
+- December pricing: automatic billing charges $99 on December 1, but December is $74. Each November, remind the owner to give every family on automatic monthly billing a $25 credit in Stripe before December 1 (a customer balance credit comes off their next bill on its own). That is how she did it in December 2026. Include families who enrolled through the website in November, since their first $99 also lands on December 1.
 - The $99 product's description in Stripe still said "Thursdays" on December 11. The owner was asked to change it to Wednesdays, since checkout shows it.
 - Follow-up not done yet: the Family Handbook page 27 "Payment" row still says monthly families get their payment link in the welcome email.
 
