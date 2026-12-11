@@ -3813,6 +3813,49 @@ summary.gear-start-callout-title::after {
 .enroll-card .pay-small:last-child {
   margin-bottom: 0;
 }
+/* right column: the trial card, then the "Already paid?" backup links, which
+   fill the space under the shorter trial card so both columns end together */
+.enroll-side {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.enroll-paid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(122, 154, 109, 0.45);
+  border-radius: 14px;
+  padding: 14px 30px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.enroll-paid p {
+  margin: 0;
+  text-wrap: pretty;
+}
+/* smaller laptops and tablets: the monthly card gets much taller than the
+   trial card, and a stretched box would look empty, so it keeps its own height */
+@media (max-width: 1164px) {
+  .enroll-paid {
+    flex: none;
+  }
+}
+.enroll-paid strong {
+  color: var(--forest-green);
+}
+.enroll-paid .enroll-paid-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 4px;
+}
+.enroll-paid-links a {
+  font-weight: 600;
+  white-space: nowrap;
+}
 /* the reading photo and a parent quote side by side under the two cards */
 .enroll-quote-row {
   display: grid;
@@ -3988,6 +4031,9 @@ summary.gear-start-callout-title::after {
   .enroll-card .btn {
     align-self: stretch;
     text-align: center;
+  }
+  .enroll-paid {
+    padding: 14px 20px;
   }
 }
 
