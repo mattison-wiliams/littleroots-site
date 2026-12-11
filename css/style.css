@@ -3842,6 +3842,12 @@ summary.gear-start-callout-title::after {
   .enroll-paid {
     flex: none;
   }
+  /* the three links don't fit on one line here, so they stack neatly */
+  .enroll-paid .enroll-paid-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
 }
 .enroll-paid strong {
   color: var(--forest-green);
