@@ -5,6 +5,10 @@
 //   - charges the rest of this month today ($24 for each class left, up to $74)
 //   - saves their card
 //   - charges $99 a month automatically on the 1st from then on
+// The rest of the month is a plain payment. When it goes through, Stripe tells
+// /stripe-webhook (also in this file), which sets up the $99 a month starting on
+// the 1st. Doing it in two steps keeps Stripe from calling the days before the
+// 1st "free" on the checkout page.
 // If no classes are left this month, nothing is charged today and the first
 // $99 charge is on the 1st. A sibling can be added at checkout for $49 a month,
 // starting on the 1st (their first partial month is free).
@@ -14,7 +18,11 @@
 // $99 a month on the next 1st. It isn't linked on the site. The owner emails it.
 //
 // It needs one setting in Netlify (Site configuration > Environment variables):
-//   STRIPE_SECRET_KEY = a Stripe restricted key with "Checkout Sessions: Write"
+//   STRIPE_SECRET_KEY = a Stripe restricted key with "Checkout Sessions: Write",
+//                       "Subscriptions: Write" and "PaymentIntents: Read"
+// And in Stripe (Developers > Webhooks): an endpoint for
+//   https://littleroots.school/stripe-webhook
+// with the events checkout.session.completed and checkout.session.async_payment_succeeded.
 //
 // No packages or build step. Netlify runs this file as is.
 
@@ -35,11 +43,15 @@ const REST_OF_MONTH_DOLLARS = { 1: 24, 2: 48, 3: 74 };
 
 const TIME_ZONE = "America/Los_Angeles";
 const EMAIL = "hello@littleroots.school";
+const FIRST_MONTH = "first-month"; // Marks checkouts that need monthly tuition set up after paying.
+const WEBHOOK_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
 
 export default async (req) => {
   const url = new URL(req.url);
   const origin = url.origin;
-  const isAutopay = url.pathname.replace(/\/+$/, "") === "/autopay";
+  const path = url.pathname.replace(/\/+$/, "");
+  if (path === "/stripe-webhook") return handleStripeEvent(req);
+  const isAutopay = path === "/autopay";
   const backLink = isAutopay ? `${origin}/` : `${origin}/register.html#enroll`;
 
   // New families start from the Enroll button (a form). Anything else goes back to the page.
@@ -75,7 +87,7 @@ export default async (req) => {
   }
 };
 
-export const config = { path: ["/start-tuition", "/autopay"] };
+export const config = { path: ["/start-tuition", "/autopay", "/stripe-webhook"] };
 
 // Everything Stripe needs to build this family's checkout page.
 function checkoutSettings(now, origin, isAutopay) {
@@ -97,15 +109,12 @@ function checkoutSettings(now, origin, isAutopay) {
   }
 
   const classesLeft = isAutopay ? 0 : classesLeftThisMonth(today);
-  // Stripe needs at least 48 hours to set a charge today plus billing on the 1st.
-  // Within two days of the 1st, nothing is charged today. The only class that can
-  // fall in that window is a month's last Wednesday (like March 31, 2027), so a
-  // family who signs up the day before gets that one class free.
-  const chargeToday = classesLeft > 0 && firstOfNext - nowSeconds > 49 * 3600;
+  const chargeToday = classesLeft > 0;
   const tier = Math.min(classesLeft, 3);
   const thisMonth = monthName(today);
   const firstBill = `${monthName(next)} 1`;
   const hasSibling = Boolean(PRICES.sibling);
+  const source = isAutopay ? "autopay link" : "website";
 
   let message;
   if (isAutopay) {
@@ -118,39 +127,22 @@ function checkoutSettings(now, origin, isAutopay) {
         ? `Today you pay $${dollars} for the rest of ${thisMonth}, which has ${classesLeft} ${classesLeft === 1 ? "class" : "classes"} left.`
         : `Today you pay $${dollars} for the rest of ${thisMonth}. That covers all ${classesLeft} classes, since your first month is never more than $74.`;
     message += ` After that, tuition is $99 a month, charged automatically on the 1st, starting ${firstBill}.`;
-    // The owner asked for this line (December 11, 2026) because Stripe labels the
-    // wait until the 1st a "trial", even though the family pays today.
-    message += ` If you see the word “trial” on this page, don’t worry. Stripe uses that word for the days before your autopay starts on the 1st.`;
-    if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill}, so the rest of ${thisMonth} is free for them.`;
+    if (hasSibling) message += ` Adding a sibling? Choose how many in the Siblings box. Their $49 a month starts ${firstBill}, so the rest of ${thisMonth} is free for them.`;
   } else {
     message = `Nothing is charged today. Your $99 monthly tuition charges automatically on the 1st, starting ${firstBill}.`;
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill} too.`;
   }
   message += ` Cancel anytime with two weeks’ notice before the 1st. Questions? Email ${EMAIL}.`;
 
-  const settings = {
-    mode: "subscription",
-    // Stripe's button wording can't be custom. "subscribe" is the closest to "Enroll"
-    // (the default said "Pay and start trial"). Subscription mode only allows pay or subscribe.
-    submit_type: "subscribe",
-    line_items: [{ price: PRICES.monthly, quantity: 1 }],
-    payment_method_collection: "always",
-    subscription_data: {
-      description: "Little Roots monthly tuition",
-      metadata: { source: isAutopay ? "autopay link" : "website" },
-    },
-    custom_fields: [
-      {
-        key: "childname",
-        label: { type: "custom", custom: "Child’s name (and any siblings)" },
-        type: "text",
-      },
-    ],
+  const childName = {
+    key: "childname",
+    label: { type: "custom", custom: "Child’s name (and any siblings)" },
+    type: "text",
+  };
+
+  // The same for both kinds of checkout page.
+  const common = {
     custom_text: { submit: { message } },
-    metadata: {
-      source: isAutopay ? "autopay link" : "website",
-      classes_left_this_month: String(classesLeft),
-    },
     // An hour to finish, but always done at least 5 minutes before the 1st.
     expires_at: nowSeconds + Math.min(3600, Math.max(1800, firstOfNext - nowSeconds - 300)),
     success_url: isAutopay ? `${origin}/autopay-done.html` : `${origin}/enrolled.html`,
@@ -158,18 +150,65 @@ function checkoutSettings(now, origin, isAutopay) {
   };
 
   if (chargeToday) {
-    // Charge the rest of this month now. Stripe calls the time until the 1st a
-    // "trial", which is just how it waits to start the $99 on the 1st.
-    settings.line_items.push({ price: PRICES.restOfMonth[tier], quantity: 1 });
-    settings.subscription_data.trial_end = firstOfNext;
-    settings.subscription_data.trial_settings = {
-      end_behavior: { missing_payment_method: "cancel" },
+    // Charge the rest of this month as a plain payment and save the card.
+    // handleStripeEvent (below) sets up the $99 a month once it's paid.
+    const custom_fields = [childName];
+    if (hasSibling) {
+      custom_fields.push({
+        key: "siblings",
+        label: { type: "custom", custom: "Siblings (12 months or older)" },
+        type: "dropdown",
+        dropdown: {
+          default_value: "0",
+          options: [
+            { label: "None", value: "0" },
+            { label: `1 sibling, $49 a month starting ${firstBill}`, value: "1" },
+            { label: `2 siblings, $98 a month starting ${firstBill}`, value: "2" },
+            { label: `3 siblings, $147 a month starting ${firstBill}`, value: "3" },
+          ],
+        },
+      });
+    }
+    return {
+      ...common,
+      mode: "payment",
+      // Stripe's button wording can't be custom, and "Subscribe" isn't allowed on a
+      // payment page, so the button says "Pay".
+      submit_type: "pay",
+      line_items: [{ price: PRICES.restOfMonth[tier], quantity: 1 }],
+      customer_creation: "always",
+      payment_intent_data: {
+        setup_future_usage: "off_session",
+        description: `Little Roots tuition, rest of ${thisMonth}`,
+      },
+      custom_fields,
+      metadata: {
+        kind: FIRST_MONTH,
+        source,
+        classes_left_this_month: String(classesLeft),
+        first_bill: String(firstOfNext),
+      },
     };
-  } else {
-    // Nothing today. Save the card and start billing on the 1st.
-    settings.subscription_data.billing_cycle_anchor = firstOfNext;
-    settings.subscription_data.proration_behavior = "none";
   }
+
+  // Nothing today. Save the card and start billing on the 1st.
+  const settings = {
+    ...common,
+    mode: "subscription",
+    // Stripe's button wording can't be custom. "Subscribe" is the closest to "Enroll"
+    // (the owner's choice, December 11, 2026).
+    submit_type: "subscribe",
+    line_items: [{ price: PRICES.monthly, quantity: 1 }],
+    payment_method_collection: "always",
+    subscription_data: {
+      description: "Little Roots monthly tuition",
+      metadata: { source },
+      billing_cycle_anchor: firstOfNext,
+      proration_behavior: "none",
+    },
+    custom_fields: [childName],
+    metadata: { source, classes_left_this_month: String(classesLeft) },
+  };
 
   if (hasSibling) {
     settings.optional_items = [
@@ -182,6 +221,90 @@ function checkoutSettings(now, origin, isAutopay) {
   }
 
   return settings;
+}
+
+// Stripe calls /stripe-webhook when a checkout finishes. For a family who just
+// paid for the rest of the month, this sets up their $99 a month (and any
+// siblings) starting on the 1st. It doesn't trust what was sent: it looks the
+// checkout up in Stripe and only acts on a real, paid one from the Enroll button.
+// Running it twice for the same checkout is safe (Stripe sometimes sends twice).
+async function handleStripeEvent(req) {
+  if (req.method !== "POST") return new Response("Nothing here.", { status: 405 });
+
+  let event;
+  try {
+    event = await req.json();
+  } catch {
+    return new Response("Bad request.", { status: 400 });
+  }
+  const sessionId = event?.data?.object?.id;
+  if (!WEBHOOK_EVENTS.includes(event?.type) || !/^cs_(live|test)_\w+$/.test(sessionId || "")) {
+    return new Response("Nothing to do.");
+  }
+
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) {
+    console.error("STRIPE_SECRET_KEY is not set in Netlify.");
+    return new Response("Not set up yet.", { status: 500 });
+  }
+
+  try {
+    const session = await stripeApi(key, "GET", `checkout/sessions/${sessionId}?expand[]=payment_intent`);
+    if (session.metadata?.kind !== FIRST_MONTH || session.payment_status !== "paid") {
+      return new Response("Nothing to do.");
+    }
+    if (!session.customer || !session.payment_intent?.payment_method) {
+      throw new Error("The checkout has no saved customer or card.");
+    }
+
+    const existing = await stripeApi(key, "GET", `subscriptions?customer=${session.customer}&status=all&limit=100`);
+    if (existing.data.some((sub) => sub.metadata?.checkout_session === session.id)) {
+      return new Response("Already set up.");
+    }
+
+    const siblingChoice = session.custom_fields?.find((field) => field.key === "siblings");
+    const siblings = Math.min(Math.max(Number(siblingChoice?.dropdown?.value) || 0, 0), 3);
+    const items = [{ price: PRICES.monthly, quantity: 1 }];
+    if (siblings > 0 && PRICES.sibling) items.push({ price: PRICES.sibling, quantity: siblings });
+
+    const subscription = {
+      customer: session.customer,
+      items,
+      default_payment_method: session.payment_intent.payment_method,
+      description: "Little Roots monthly tuition",
+      metadata: { source: session.metadata.source || "website", checkout_session: session.id },
+    };
+    const firstBill = Number(session.metadata.first_bill);
+    if (firstBill > Date.now() / 1000 + 60) {
+      subscription.billing_cycle_anchor = firstBill;
+      subscription.proration_behavior = "none";
+    } else {
+      // Only if Stripe's message arrived after midnight on the 1st. Then the
+      // $99 is charged right away, which is when it was due anyway.
+      console.error(`The 1st passed before ${session.id} was set up, so the $99 charges now.`);
+    }
+
+    await stripeApi(key, "POST", "subscriptions", subscription, `first-month-${session.id}`);
+    return new Response("Monthly tuition set up.");
+  } catch (error) {
+    // Stripe tries again for a few days and emails the owner if this keeps failing.
+    console.error(`Could not set up monthly tuition for ${sessionId}:`, error.message);
+    return new Response(`Could not set up monthly tuition: ${error.message}`, { status: 500 });
+  }
+}
+
+async function stripeApi(key, method, path, body, idempotencyKey) {
+  const headers = { Authorization: `Bearer ${key}` };
+  if (body) headers["Content-Type"] = "application/x-www-form-urlencoded";
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method,
+    headers,
+    body: body ? toFormBody(body) : undefined,
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(`Stripe said ${response.status}: ${data.error?.message || "no reason given"}`);
+  return data;
 }
 
 // Classes after today (not counting today) in today's month, Pacific time.
