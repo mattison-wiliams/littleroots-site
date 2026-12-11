@@ -4120,7 +4120,7 @@ summary.gear-start-callout-title::after {
 .enroll-peek .photo-strip {
   margin-top: 16px;
 }
-/* photo rows inside the homepage timeline, About beliefs, Cold Weather, and the thank-you page */
+/* photo rows inside the homepage timeline, About beliefs, and the thank-you page */
 .tl-body .photo-strip {
   margin-top: 14px;
   max-width: 480px;
@@ -4128,15 +4128,9 @@ summary.gear-start-callout-title::after {
 .about-belief .photo-strip {
   margin-top: 16px;
 }
-.weather-layers + .photo-strip {
-  margin: 24px 0 32px;
-}
 .register-content .photo-strip {
   margin: 4px 0 28px;
 }
-
-/* tall photo in a square spot: keep the kids, not the trees above them */
-.photo-strip img.photo-strip-low { object-position: center 75%; }
 
 /* ===== Homepage top: the words on the left, the whole photo on the right ===== */
 .home-hero {
@@ -4238,5 +4232,35 @@ summary.gear-start-callout-title::after {
   }
   .home-hero-season {
     font-size: 1.02rem;
+  }
+}
+
+/* Cold Weather "How to dress": one gear photo beside the Gear Guide box */
+.weather-dress-more {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 28px;
+}
+.weather-dress-more img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.weather-dress-more .weather-gear-box {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .weather-dress-more {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .weather-dress-more img {
+    max-width: 260px;
+    margin: 0 auto;
   }
 }
