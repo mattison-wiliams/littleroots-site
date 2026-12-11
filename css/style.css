@@ -4321,15 +4321,28 @@ summary.gear-start-callout-title::after {
 #morning {
   padding-top: 8px;
 }
-/* on computers the morning reads in two columns instead of one long one */
-@media (min-width: 900px) {
+/* on computers the morning still reads straight down, and each step's
+   photos sit beside its words instead of under them, so they add no height
+   (only from 1000 pixels up, so the words keep enough room) */
+@media (min-width: 1000px) {
   #morning .timeline {
-    display: block;
-    max-width: 1000px;
-    column-count: 2;
-    column-gap: 48px;
+    max-width: 960px;
   }
-  #morning .tl-item {
-    break-inside: avoid;
+  #morning .tl-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    grid-template-rows: auto 1fr; /* any extra height goes below the words */
+    column-gap: 40px;
+    align-content: start;
+  }
+  #morning .tl-body > h3,
+  #morning .tl-body > p {
+    grid-column: 1;
+  }
+  #morning .tl-body > .photo-strip {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 4px;
+    align-self: start;
   }
 }
