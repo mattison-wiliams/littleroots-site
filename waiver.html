@@ -122,8 +122,9 @@
         <p hidden><label>Leave this empty if you are a person <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="form-field">
-          <label for="waiver-children">Your child&rsquo;s full name, and any siblings joining in</label>
-          <input type="text" id="waiver-children" name="children" required>
+          <label for="waiver-children">Full names of all children who will come to class with you</label>
+          <p class="form-hint" id="waiver-children-hint">Include siblings too, even if they&rsquo;re just tagging along.</p>
+          <input type="text" id="waiver-children" name="children" aria-describedby="waiver-children-hint" required>
         </div>
         <div class="form-field">
           <label for="waiver-email">Your email</label>
