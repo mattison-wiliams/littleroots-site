@@ -80,7 +80,7 @@
             <a href="/book-trial" class="btn btn-rust" rel="nofollow">Book a trial class</a>
             <ul class="enroll-card-list">
               <li><strong>Most families start here,</strong> trying one morning with us before they enroll.</li>
-              <li><strong>Pick your Wednesday</strong> when you book.</li>
+              <li><strong>Pick your Wednesday</strong> when you book. <a href="#themes">See the upcoming themes</a>.</li>
               <li><strong>Book by 3 PM Tuesday</strong> so I can email you the meeting spot in time.</li>
               <li><strong>If you enroll after,</strong> the rest of that month is $24 for each class left, up to $74.</li>
             </ul>
@@ -163,7 +163,7 @@
         </div>
 
         <div class="enroll-extras-side">
-          <details class="faq-item register-themes">
+          <details class="faq-item register-themes" id="themes">
         <summary class="faq-question">What are the themes this winter?</summary>
         <div class="faq-answer">
           <ul class="theme-list">
@@ -240,6 +240,13 @@
       hamburger.classList.toggle('active');
       hamburger.setAttribute('aria-expanded', isOpen);
     });
+
+    // "See the upcoming themes" in the trial card opens the themes dropdown it jumps to
+    const themes = document.getElementById('themes');
+    document.querySelectorAll('a[href="#themes"]').forEach((link) => {
+      link.addEventListener('click', () => { themes.open = true; });
+    });
+    if (location.hash === '#themes') themes.open = true;
   </script>
 
   <script src="/js/signup.js" defer></script>
