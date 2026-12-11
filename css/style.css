@@ -3990,8 +3990,18 @@ summary.gear-start-callout-title::after {
 .page-head--gear .page-head-photo img {
   object-position: center 60%;
 }
+/* tall trail photo: a square frame keeps the hats, jackets, and boots in view */
 .page-head--weather .page-head-photo img {
-  object-position: center 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 440px;
+  margin-left: auto;
+  object-position: center 60%;
+}
+@media (max-width: 899px) {
+  .page-head--weather .page-head-photo img {
+    max-width: 420px;
+    margin: 0 auto;
+  }
 }
 @media (max-width: 1099px) {
   .page-head-inner {
