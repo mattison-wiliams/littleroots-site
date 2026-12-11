@@ -4329,3 +4329,6 @@ summary.gear-start-callout-title::after {
 .register-content .photo-strip {
   margin: 4px 0 28px;
 }
+
+/* tall photo in a square spot: keep the kids, not the trees above them */
+.photo-strip img.photo-strip-low { object-position: center 75%; }
