@@ -118,12 +118,15 @@ function checkoutSettings(now, origin, isAutopay) {
         ? `Today you pay $${dollars} for the rest of ${thisMonth}, which has ${classesLeft} ${classesLeft === 1 ? "class" : "classes"} left.`
         : `Today you pay $${dollars} for the rest of ${thisMonth}. That covers all ${classesLeft} classes, since your first month is never more than $74.`;
     message += ` After that, tuition is $99 a month, charged automatically on the 1st, starting ${firstBill}.`;
+    // The owner asked for this line (December 11, 2026) because Stripe labels the
+    // wait until the 1st a "trial", even though the family pays today.
+    message += ` If you see the word “trial” on this page, don’t worry. Stripe uses that word for the days before your tuition starts on the 1st.`;
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill}, so the rest of ${thisMonth} is free for them.`;
   } else {
     message = `Nothing is charged today. Your $99 monthly tuition charges automatically on the 1st, starting ${firstBill}.`;
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill} too.`;
   }
-  message += ` Cancel anytime with two weeks' notice before the 1st. Questions? Email ${EMAIL}.`;
+  message += ` Cancel anytime with two weeks’ notice before the 1st. Questions? Email ${EMAIL}.`;
 
   const settings = {
     mode: "subscription",
@@ -139,7 +142,7 @@ function checkoutSettings(now, origin, isAutopay) {
     custom_fields: [
       {
         key: "childname",
-        label: { type: "custom", custom: "Child's name (and any siblings)" },
+        label: { type: "custom", custom: "Child’s name (and any siblings)" },
         type: "text",
       },
     ],
