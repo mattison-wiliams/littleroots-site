@@ -214,6 +214,12 @@
         </details>
         </div>
 
+        <div class="photo-strip photo-strip--three faq-photo-break">
+          <img src="images/station-mud-kitchen-cornmeal.jpg" alt="A curly haired toddler in a green fleece reaching into a tray of cornmeal with a muffin tin, a tiny metal pitcher, and spoons" width="800" height="800" loading="lazy">
+          <img src="images/station-art-watercolor-splatter.jpg" alt="An art table with liquid watercolor trays, chunky brushes, crayon blocks, and paper covered in drips and splatters" width="800" height="800" loading="lazy">
+          <img src="images/station-sensory-water.jpg" alt="A water tray with droppers, squeeze bottles of colored water, small cups, and shiny discs" width="800" height="800" loading="lazy">
+        </div>
+
         <div class="faq-group" id="faq-cost">
           <h2 class="faq-group-title">Cost and enrolling</h2>
 
@@ -355,6 +361,12 @@
             <p>This doesn&rsquo;t happen often. Since we started in June 2026, we&rsquo;ve canceled just once, for poor air quality. I let families know the night before, and we made it up the following Tuesday. We&rsquo;ve also had thunder roll in during class once, and we wrapped up 30 minutes early.</p>
           </div>
         </details>
+        </div>
+
+        <div class="photo-strip photo-strip--three faq-photo-break">
+          <img src="images/station-mud-kitchen-fall-leaves.jpg" alt="A mud kitchen tray after play, with coconut coir mud spread everywhere, a copper mold, metal bowls, a wooden spoon, and red, yellow, and green fall leaves" width="800" height="800" loading="lazy">
+          <img src="images/station-mud-kitchen-coir-leaves.jpg" alt="A mud kitchen tray with bowls of coconut coir, wooden spoons, sticks, squeeze bottles of blue water, and yellow fall leaves" width="800" height="800" loading="lazy">
+          <img src="images/station-motor-bubble.jpg" alt="A toddler in rain boots running and reaching for a giant bubble in the forest" width="800" height="800" loading="lazy">
         </div>
 
         <div class="faq-group" id="faq-bring">
@@ -625,6 +637,7 @@
       faqJump.hidden = words.length > 0;
       noResults.hidden = !words.length || matches > 0;
       faqTestimonial.hidden = words.length > 0;
+      document.querySelectorAll('.faq-photo-break').forEach(row => { row.hidden = words.length > 0; });
       searchStatus.textContent = words.length
         ? (matches === 1 ? '1 question found' : matches + ' questions found')
         : '';

@@ -4243,3 +4243,74 @@ summary.gear-start-callout-title::after {
 .page-head + .section {
   padding-top: 24px;
 }
+
+/* ===== Photo strips (December 11, 2026) =====
+   Small rows of square station photos, used on the Stations page and
+   spread through other pages so families get a feel for a Wednesday. */
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.photo-strip--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.photo-strip--pair {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: calc(50% + 6px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.photo-strip figure {
+  margin: 0;
+}
+.photo-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.photo-strip figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--sage-text);
+}
+@media (max-width: 768px) {
+  .photo-strip {
+    gap: 8px;
+  }
+  .photo-strip--four {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .photo-strip--pair {
+    max-width: none;
+    gap: 12px;
+  }
+}
+/* the FAQ hides its photo rows while someone searches */
+.photo-strip[hidden] {
+  display: none;
+}
+/* FAQ: photo rows between question groups */
+.faq-photo-break {
+  margin: 36px 0 40px;
+}
+/* Enroll page: a row of station photos under the two cards */
+.enroll-peek {
+  margin-top: 44px;
+}
+.enroll-peek-note {
+  text-align: center;
+  color: var(--sage-text);
+  margin: 0;
+}
+.enroll-peek .photo-strip {
+  margin-top: 16px;
+}
