@@ -149,10 +149,10 @@ img {
 }
 
 .logo {
-  font-family: 'Lora', Georgia, serif;
+  font-family: 'Gloock', Georgia, serif;
   font-size: 1.6rem;
   color: var(--forest-green);
-  font-weight: 700;
+  font-weight: 400; /* Gloock has one weight, so no faux bold */
   display: flex;
   align-items: center;
   gap: 8px;
@@ -222,6 +222,11 @@ img {
   .logo {
     white-space: nowrap;
     font-size: 1.3rem;
+  }
+
+  /* at this size the heading font's single weight is too thin for the pale green */
+  .logo span {
+    color: var(--sage-text);
   }
 }
 
@@ -2228,7 +2233,7 @@ img {
     padding: 20px;
   }
 
-  /* Wordmark: Lora is wider than the handwritten font it replaced, so the single-line
+  /* Wordmark: the heading font is wider than the handwritten font it replaced, so the single-line
      desktop wordmark no longer fits on narrow screens. Stack it into a
      clean two-line lockup — icon floated left, "School" dropping to its
      own line — instead of the broken two-column wrap. */
@@ -2247,6 +2252,7 @@ img {
 
   .logo span {
     display: block;
+    color: var(--sage-text); /* the pale green is too faint at this smaller size */
   }
 
   /* Intro */
@@ -3113,11 +3119,6 @@ html:has(.quicknav) {
 @media (max-width: 380px) {
   .logo {
     font-size: 1.15rem;
-  }
-
-  /* at this smaller size the pale green "School" was hard to read */
-  .logo span {
-    color: var(--sage-text);
   }
 
   .logo-img {
@@ -4313,4 +4314,18 @@ summary.gear-start-callout-title::after {
 }
 .enroll-peek .photo-strip {
   margin-top: 16px;
+}
+/* photo rows inside the homepage timeline, About beliefs, Cold Weather, and the thank-you page */
+.tl-body .photo-strip {
+  margin-top: 14px;
+  max-width: 480px;
+}
+.about-belief .photo-strip {
+  margin-top: 16px;
+}
+.weather-layers + .photo-strip {
+  margin: 24px 0 32px;
+}
+.register-content .photo-strip {
+  margin: 4px 0 28px;
 }
