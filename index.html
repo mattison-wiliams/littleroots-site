@@ -105,26 +105,23 @@
   <main id="main-content">
 
   <!-- Hero -->
-  <section class="hero hero--photo">
-    <picture>
-      <source media="(max-width: 700px)" type="image/webp" srcset="images/Hero-sm.webp">
-      <source media="(max-width: 700px)" type="image/jpeg" srcset="images/Hero-sm.jpg">
-      <source type="image/webp" srcset="images/Hero.webp">
-      <img src="images/Hero.jpg" alt="Parent and toddler sitting on a mossy log beneath tall trees, looking up at the forest canopy" class="hero-img" width="1600" height="2000" fetchpriority="high">
-    </picture>
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-text-block">
-        <h1>Kids being kids in the forest.</h1>
-        <p class="hero-what">A weekly outdoor class for ages 1 to 3, where you and your child explore and learn together.</p>
-        <p class="subtitle">This winter we&rsquo;re learning how forest animals get ready for the cold, from gathering food to tucking into their dens, and stomping through every puddle&nbsp;we&nbsp;find.</p>
-        <div class="summer-details">
-          <p class="summer-info">Wednesdays &middot; 9:30 to 11:00 AM<br>McCollum Park, Everett, WA</p>
+  <section class="home-hero">
+    <div class="container home-hero-inner">
+      <div class="home-hero-text">
+        <h1>Kids being kids in&nbsp;the&nbsp;forest.</h1>
+        <p class="home-hero-what">A weekly outdoor class for ages 1 to 3, where you and your child explore and learn together.</p>
+        <p class="home-hero-season">This winter we&rsquo;re learning how forest animals get ready for the cold, from gathering food to tucking into their dens, and stomping through every puddle&nbsp;we&nbsp;find.</p>
+        <p class="home-hero-when">Wednesdays &middot; 9:30 to 11:00 AM<br>McCollum Park, Everett, WA</p>
+        <div class="hero-buttons home-hero-buttons">
+          <a href="/book-trial" class="btn btn-rust" rel="nofollow">Try your first class for $15</a>
+          <a href="register.html" class="btn btn-outline">Enroll</a>
         </div>
       </div>
-      <div class="hero-buttons">
-        <a href="/book-trial" class="btn btn-rust" rel="nofollow">Try your first class for $15</a>
-        <a href="register.html" class="btn btn-light">Enroll</a>
+      <div class="home-hero-photo">
+        <picture>
+          <source type="image/webp" srcset="images/Hero-sm.webp 900w, images/Hero.webp 1600w" sizes="(min-width: 900px) 440px, 90vw">
+          <img src="images/Hero.jpg" srcset="images/Hero-sm.jpg 900w, images/Hero.jpg 1600w" sizes="(min-width: 900px) 440px, 90vw" alt="Parent and toddler sitting on a mossy log beneath tall trees, looking up at the forest canopy" width="1600" height="2000" fetchpriority="high">
+        </picture>
       </div>
     </div>
   </section>
