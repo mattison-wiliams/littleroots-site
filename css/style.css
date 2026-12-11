@@ -4185,6 +4185,11 @@ summary.gear-start-callout-title::after {
   font-weight: 700;
   padding: 14px 40px;
 }
+/* seasonal link (Cold Weather page) under the buttons */
+.home-hero .season-note {
+  text-align: left;
+  margin: 20px 0 0;
+}
 .home-hero-photo img {
   display: block;
   width: 100%;
@@ -4218,6 +4223,9 @@ summary.gear-start-callout-title::after {
   }
   .home-hero-buttons {
     justify-content: center;
+  }
+  .home-hero .season-note {
+    text-align: center;
   }
   .home-hero-photo {
     max-width: 600px;

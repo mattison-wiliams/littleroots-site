@@ -116,6 +116,20 @@
           <a href="/book-trial" class="btn btn-rust" rel="nofollow">Try your first class for $15</a>
           <a href="register.html" class="btn btn-outline">Enroll</a>
         </div>
+        <!-- Seasonal note: shows each year from data-start through data-end (month-day) -->
+        <div class="season-note" data-start="10-01" data-end="03-31" hidden>
+          <a href="/cold-weather">Cold mornings are here. See how we stay warm at Little Roots. <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <script>
+          document.querySelectorAll('.season-note').forEach(function (note) {
+            var now = new Date();
+            var today = (now.getMonth() + 1) * 100 + now.getDate();
+            var start = parseInt(note.dataset.start.replace('-', ''), 10);
+            var end = parseInt(note.dataset.end.replace('-', ''), 10);
+            // when the season wraps past New Year (like October to March), show before the end date or after the start date
+            note.hidden = start <= end ? (today < start || today > end) : (today < start && today > end);
+          });
+        </script>
       </div>
       <div class="home-hero-photo">
         <picture>
@@ -160,20 +174,6 @@
           <p class="theme-trial">Pick a week your child would love and <a href="register.html#trial">try your first class for $15<span class="sr-only"> (details on the Enroll page)</span></a>.</p>
         </div>
       </details>
-      <!-- Seasonal note: shows each year from data-start through data-end (month-day) -->
-      <div class="season-note" data-start="10-01" data-end="03-31" hidden>
-        <a href="/cold-weather">Cold mornings are here. See how we stay warm at Little Roots. <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <script>
-        document.querySelectorAll('.season-note').forEach(function (note) {
-          var now = new Date();
-          var today = (now.getMonth() + 1) * 100 + now.getDate();
-          var start = parseInt(note.dataset.start.replace('-', ''), 10);
-          var end = parseInt(note.dataset.end.replace('-', ''), 10);
-          // when the season wraps past New Year (like October to March), show before the end date or after the start date
-          note.hidden = start <= end ? (today < start || today > end) : (today < start && today > end);
-        });
-      </script>
     </div>
   </section>
 
