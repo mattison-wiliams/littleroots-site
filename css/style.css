@@ -4282,3 +4282,43 @@ summary.gear-start-callout-title::after {
     margin: 0 auto;
   }
 }
+
+/* Home: the tuition box and a parent quote side by side on computers */
+.price-and-quote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 980px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+.price-and-quote .pricing-block {
+  max-width: none;
+  margin: 0;
+}
+.price-and-quote .testimonial {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px;
+}
+.price-and-quote .testimonial-quote {
+  font-size: 1.2rem;
+}
+@media (max-width: 899px) {
+  .price-and-quote {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    gap: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .price-and-quote .testimonial {
+    padding: 28px 22px;
+  }
+  .price-and-quote .testimonial-quote {
+    font-size: 1.1rem;
+  }
+}
