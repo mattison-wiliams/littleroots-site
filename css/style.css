@@ -3824,7 +3824,8 @@ summary.gear-start-callout-title::after {
   border: solid var(--forest-green);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
-}.enroll-card .pay-small:last-child {
+}
+.enroll-card .pay-small:last-child {
   margin-bottom: 0;
 }
 .enroll-quote {
