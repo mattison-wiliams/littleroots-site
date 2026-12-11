@@ -4476,6 +4476,35 @@ summary.gear-start-callout-title::after {
 .tl-detail {
   padding-top: 6px;
 }
+/* when a step opens, its photos sit on the right, stacked, and the words
+   wrap around them (the photos come first in the page so they line up
+   with the top of the words) */
+.tl-detail--photos {
+  display: flow-root;
+}
+.tl-body .tl-photos {
+  float: right;
+  width: 30%;
+  max-width: 170px;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 6px 0 8px 18px;
+}
+@media (max-width: 600px) {
+  /* a narrower time column on phones leaves room for words beside the photo */
+  .tl-item {
+    grid-template-columns: 48px 1fr;
+    gap: 0 14px;
+  }
+  .tl-body {
+    padding-left: 16px;
+  }
+  .tl-body .tl-photos {
+    width: 38%;
+    gap: 8px;
+    margin: 5px 0 6px 12px;
+  }
+}
 
 /* tall photo of a person in a square tile: keep the face and hands in view */
 .photo-strip img.photo-strip-face {
