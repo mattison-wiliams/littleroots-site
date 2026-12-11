@@ -244,6 +244,13 @@
       hamburger.classList.toggle('active');
       hamburger.setAttribute('aria-expanded', isOpen);
     });
+
+    // families who paid their first month ahead to hold a spot come here from their Stripe link with ?held=1,
+    // and their automatic billing starts after that month, not on the next 1st
+    if (new URLSearchParams(location.search).has('held')) {
+      document.querySelector('.enrolled-hero .subtitle').textContent =
+        'Your payment went through, and your spot is saved. Your first month is paid, and after that, tuition charges automatically on the 1st of each month.';
+    }
   </script>
 
   <script src="/js/signup.js" defer></script>
