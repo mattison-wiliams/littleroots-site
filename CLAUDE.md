@@ -90,7 +90,8 @@ Exception the owner chose to keep: "That's where my love of early childhood firs
 ## Homepage hero line
 
 - The line under "Kids being kids in the forest." changes each season. It pairs one real moment from the trail with one real messy moment from the stations, taken from that season's lesson plans. Avoid lists of three.
-- Current (fall 2026, written by the owner for mushroom week): "This fall we're watching the forest change, from the first yellow leaves to the mushrooms that come up after the rain." On November 19 the owner tried a late fall version ("This time of year we're bundled up and stomping through puddles...") but chose to hold off. She likes the puddles part. A new line should keep it and pair it with a real stations moment she gives. Do not swap it without her.
+- Current (winter 2026 to 2027, written by the owner on December 11, 2026): "This winter we're learning how forest animals get ready for the cold, from gathering food to tucking into their dens, and stomping through every puddle we find." Use her wording as written. Do not swap it without her.
+- Earlier lines, for reference: fall 2026 was "This fall we're watching the forest change, from the first yellow leaves to the mushrooms that come up after the rain." On November 19 the owner tried a late fall version ("This time of year we're bundled up and stomping through puddles...") but held off. The puddles part went into the winter line.
 
 ## Photos
 
