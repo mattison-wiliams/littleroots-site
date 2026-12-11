@@ -161,7 +161,7 @@ Exception the owner chose to keep: "That's where my love of early childhood firs
 - The owner wanted families to get a feel for the stations without visiting the Stations page, and the Stations page was very long (about 18,000 pixels tall on a laptop, mostly from big photos two to a row).
 - The Stations page now keeps up to 4 photos per station, shown in small square rows (`.photo-strip`, 4 across on computers and 2 by 2 on phones, with `--three` and `--pair` for shorter rows). Taken off the Stations page: marker tops, salmon prints, hanging fish, and watercolor splatter (Individual Art), water tray and clay tray (Sensory), leaf soup, mud kitchen under the tree, fall leaves, and coir leaves (Mud Kitchen), and the bug tray (Nature). The photo files stay in `images`. Their old captions are in git history.
 - Where station photos now appear elsewhere: the Approach page has a row of 3 in the Reggio Emilia, Montessori, and Waldorf blocks, matching what each one describes. The FAQ has two rows of 3 between question groups (`.faq-photo-break`, hidden while someone searches). The Enroll page has a row of 4 under the trial and tuition cards, with the homepage's line "A few setups from recent Wednesdays. They change every week with the season." The homepage "A Peek at the Stations" row was left as is.
-- Photos used on the site do not show children's faces up close (the FAQ says photos shared publicly never show faces). Check that before adding a new station photo with a child in it.
+- The FAQ promises that photos shared publicly never show children's faces. The station photos with kids in them show hands, backs, or the tops of heads. Check that before adding any new photo with a child in it.
 
 ## Dates that go stale
 
