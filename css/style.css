@@ -4346,3 +4346,7 @@ summary.gear-start-callout-title::after {
     align-self: start;
   }
 }
+/* tall photo of a person in a square tile: keep the face and hands in view */
+.photo-strip img.photo-strip-face {
+  object-position: center 35%;
+}
