@@ -21,6 +21,22 @@
     });
   });
 
+  // Enrollment form: the "where did you hear about us?" box shows up when they pick
+  // "Somewhere else" and must be filled in then. Without this file it's always shown.
+  var heard = document.getElementById('heard-about');
+  var heardOther = document.getElementById('heard-other');
+  if (heard && heardOther) {
+    var otherField = document.getElementById('heard-other-field');
+    var update = function () {
+      var isOther = heard.value === 'Somewhere else';
+      otherField.hidden = !isOther;
+      heardOther.required = isOther;
+      if (!isOther) heardOther.value = '';
+    };
+    heard.addEventListener('change', update);
+    update();
+  }
+
   // Trial page: show the Wednesday they picked at checkout, and send it with the form.
   var trialDate = document.getElementById('trial-date');
   if (trialDate) {

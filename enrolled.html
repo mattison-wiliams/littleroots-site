@@ -162,23 +162,25 @@
 
         <fieldset>
           <legend>How did you find us?</legend>
-          <div class="form-row">
-            <div class="form-field">
-              <label for="heard-about">How did you hear about Little Roots? <span class="form-optional">(optional)</span></label>
-              <select id="heard-about" name="heard_about">
-                <option value="">Choose one</option>
-                <option>Instagram</option>
-                <option>Facebook</option>
-                <option>A friend or family member</option>
-                <option>A local community board or group</option>
-                <option>Somewhere else</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="referred-by">Did a Little Roots family refer you? <span class="form-optional">(optional)</span></label>
-              <p class="form-hint" id="referred-by-hint">Tell me who, so they get $25 off their next month.</p>
-              <input type="text" id="referred-by" name="referred_by" aria-describedby="referred-by-hint">
-            </div>
+          <div class="form-field form-field--half">
+            <label for="heard-about">How did you hear about Little Roots? <span class="form-optional">(optional)</span></label>
+            <select id="heard-about" name="heard_about">
+              <option value="">Choose one</option>
+              <option>Instagram</option>
+              <option>Facebook</option>
+              <option>A friend or family member</option>
+              <option>A local community board or group</option>
+              <option>Somewhere else</option>
+            </select>
+          </div>
+          <div class="form-field" id="heard-other-field">
+            <label for="heard-other">If somewhere else, where did you hear about us?</label>
+            <input type="text" id="heard-other" name="heard_about_other">
+          </div>
+          <div class="form-field">
+            <label for="referred-by">Did a Little Roots family refer you? <span class="form-optional">(optional)</span></label>
+            <p class="form-hint" id="referred-by-hint">Tell me who, so they get $25 off their next month.</p>
+            <input type="text" id="referred-by" name="referred_by" aria-describedby="referred-by-hint">
           </div>
         </fieldset>
 
