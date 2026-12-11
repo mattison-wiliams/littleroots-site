@@ -156,12 +156,12 @@ function checkoutSettings(now, origin, isAutopay) {
     if (hasSibling) {
       custom_fields.push({
         key: "siblings",
-        label: { type: "custom", custom: "Siblings (12 months or older)" },
+        label: { type: "custom", custom: "Siblings joining in" },
         type: "dropdown",
         dropdown: {
           default_value: "0",
           options: [
-            { label: "None", value: "0" },
+            { label: "None. Babies under 1 and older kids tagging along are free.", value: "0" },
             { label: `1 sibling, $49 a month starting ${firstBill}`, value: "1" },
             { label: `2 siblings, $98 a month starting ${firstBill}`, value: "2" },
             { label: `3 siblings, $147 a month starting ${firstBill}`, value: "3" },
