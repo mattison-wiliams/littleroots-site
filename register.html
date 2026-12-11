@@ -74,12 +74,12 @@
       <div class="enroll-cards">
 
         <div class="enroll-card enroll-card--trial">
+          <p class="enroll-card-tag">Most families start here</p>
           <div class="enroll-card-body">
             <h2 id="trial">Start With a Trial Class</h2>
             <p class="pay-price">$15 for one morning</p>
             <a href="/book-trial" class="btn btn-rust" rel="nofollow">Book a trial class</a>
             <ul class="enroll-card-list">
-              <li><strong>Most families start here,</strong> trying one morning with us before they enroll.</li>
               <li><strong>Pick your Wednesday</strong> when you book. <a href="#themes">See the upcoming themes</a>.</li>
               <li><strong>Book by 3 PM Tuesday</strong> so I can email you the meeting spot in time.</li>
               <li><strong>If you enroll after,</strong> the rest of that month is $24 for each class left, up to $74.</li>
@@ -107,10 +107,13 @@
 
       </div>
 
-      <blockquote class="testimonial testimonial--inline enroll-quote">
-        <p class="testimonial-quote">&ldquo;As always, it&rsquo;s so wonderful to be outside and spend time with so many wonderful parents. Little Roots is definitely a treasure and something we look forward to every week.&rdquo;</p>
-        <footer class="testimonial-attribution">Little Roots parent</footer>
-      </blockquote>
+      <div class="enroll-quote-row">
+        <img src="images/morning-gathering-story.jpg" alt="A teacher kneeling in the forest, holding up a fall picture book with a skunk on the page while toddlers in rain gear watch" class="enroll-quote-photo" width="1000" height="750" loading="lazy">
+        <blockquote class="testimonial testimonial--inline enroll-quote">
+          <p class="testimonial-quote">&ldquo;As always, it&rsquo;s so wonderful to be outside and spend time with so many wonderful parents. Little Roots is definitely a treasure and something we look forward to every week.&rdquo;</p>
+          <footer class="testimonial-attribution">Sarah, Little Roots parent</footer>
+        </blockquote>
+      </div>
 
       <div class="enroll-peek">
         <p class="enroll-peek-note">A few setups from recent Wednesdays. They change every week with the season.</p>
@@ -179,6 +182,9 @@
           </ul>
         </div>
       </details>
+        </div>
+
+        <div class="enroll-extras-notes">
           <p class="enroll-note">Refer a friend who enrolls, and you&rsquo;ll get $25 off your next month.</p>
           <p class="enroll-note">Have questions? Check out <a href="faq.html">our FAQ</a> or our <a href="/Little-Roots-Family-Handbook.pdf" target="_blank">Family Handbook<span class="sr-only"> (opens in new tab)</span></a>.</p>
         </div>
@@ -245,7 +251,8 @@
     document.querySelectorAll('a[href="#themes"]').forEach((link) => {
       link.addEventListener('click', () => { themes.open = true; });
     });
-    if (location.hash === '#themes') themes.open = true;
+    // on computers the themes list starts open, so it fills the space next to "Planning ahead?"
+    if (location.hash === '#themes' || window.matchMedia('(min-width: 900px)').matches) themes.open = true;
   </script>
 
   <script src="/js/signup.js" defer></script>

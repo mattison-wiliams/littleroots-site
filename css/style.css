@@ -3744,20 +3744,32 @@ summary.gear-start-callout-title::after {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
-  align-items: stretch;
+  align-items: start; /* each card only as tall as its own words, no empty box */
 }
 .enroll-card {
+  position: relative;
   background-color: var(--sage-light);
   border-radius: 14px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
-.enroll-card--enroll {
-  border: 2px solid var(--forest-green);
+/* "Most families start here" sits on the top edge of the trial card */
+.enroll-card-tag {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background-color: var(--forest-green);
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .enroll-card-body {
-  padding: 22px 30px 28px;
+  padding: 30px 30px 28px; /* room under the trial card's tag */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -3820,8 +3832,48 @@ summary.gear-start-callout-title::after {
 .enroll-card .pay-small:last-child {
   margin-bottom: 0;
 }
-.enroll-quote {
+/* the reading photo and a parent quote side by side under the two cards */
+.enroll-quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
   margin-top: 40px;
+  align-items: stretch;
+}
+.enroll-quote-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 14px;
+}
+.enroll-quote-row .enroll-quote {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px;
+}
+.enroll-quote-row .testimonial-quote {
+  font-size: 1.2rem;
+}
+@media (max-width: 899px) {
+  .enroll-quote-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .enroll-quote-row .enroll-quote {
+    padding: 28px 22px;
+  }
+  .enroll-quote-row .testimonial-quote {
+    font-size: 1.1rem;
+  }
 }
 .enroll-more {
   padding-top: 8px;
@@ -3841,6 +3893,20 @@ summary.gear-start-callout-title::after {
 }
 .enroll-extras .register-payment {
   margin-bottom: 0;
+}
+/* computers: themes list on the right, "Planning ahead?" and the two notes
+   stacked on the left, so the columns come out close in height */
+.enroll-extras {
+  grid-template-rows: auto 1fr; /* the notes sit right under "Planning ahead?" */
+}
+.enroll-extras-side {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.enroll-extras-notes {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 0 4px;
 }
 .enroll-extras .register-themes {
   max-width: none;
@@ -3871,6 +3937,14 @@ summary.gear-start-callout-title::after {
   .enroll-steps,
   .enroll-extras {
     grid-template-columns: 1fr;
+  }
+  .enroll-extras {
+    grid-template-rows: none;
+  }
+  .enroll-extras-side,
+  .enroll-extras-notes {
+    grid-column: auto;
+    grid-row: auto;
   }
   .enroll-extras .register-themes {
     margin-top: 0;
@@ -3921,7 +3995,10 @@ summary.gear-start-callout-title::after {
     padding-top: 24px;
   }
   .enroll-card-body {
-    padding: 22px 20px 26px;
+    padding: 30px 20px 26px;
+  }
+  .enroll-card-tag {
+    left: 20px;
   }
   .enroll-card h2 {
     font-size: 1.45rem;
