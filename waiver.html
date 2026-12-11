@@ -134,6 +134,21 @@
           <p class="form-hint" id="waiver-signature-hint">Typing your name here is your signature.</p>
           <input type="text" id="waiver-signature" name="signature" autocomplete="name" aria-describedby="waiver-signature-hint" required>
         </div>
+        <fieldset class="form-checks">
+          <legend>Please check each box</legend>
+          <div class="form-choice">
+            <input type="checkbox" id="ack-handbook" name="read_handbook" value="Yes" required>
+            <label for="ack-handbook">I have read the Little Roots Forest School <a href="/Little-Roots-Family-Handbook.pdf" target="_blank" rel="noopener">Family Handbook<span class="sr-only"> (opens in new tab)</span></a>.</label>
+          </div>
+          <div class="form-choice">
+            <input type="checkbox" id="ack-supervise" name="will_supervise" value="Yes" required>
+            <label for="ack-supervise">I understand that a parent or caregiver must remain present and actively supervise their child at all times. This is not a drop-off program.</label>
+          </div>
+          <div class="form-choice">
+            <input type="checkbox" id="ack-illness" name="illness_policy" value="Yes" required>
+            <label for="ack-illness">I agree to the Little Roots illness policy and will keep my child home when they show symptoms of contagious illness.</label>
+          </div>
+        </fieldset>
         <div class="form-choice form-choice--agree">
           <input type="checkbox" id="waiver-agree" name="agree" value="Yes, I agree" required>
           <label for="waiver-agree">I have read, understand, and agree to all terms of this Liability Waiver, Assumption of Risk, and Participation Agreement. I am the parent or legal guardian of the child or children named above, and I am signing on behalf of myself and my child. All information on my enrollment form or trial booking form is accurate and complete.</label>

@@ -4401,6 +4401,19 @@ summary.gear-start-callout-title::after {
   font-weight: 400;
   margin: 0;
 }
+.lr-form .form-checks {
+  margin: 8px 0 0;
+}
+.lr-form .form-checks legend {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--warm-brown);
+  margin-bottom: 12px;
+}
+.lr-form .form-choice label a {
+  color: var(--forest-green);
+}
 .lr-form .form-choice--agree {
   background-color: #fff;
   border: 2px solid var(--sage-text);
