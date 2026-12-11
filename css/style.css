@@ -3789,12 +3789,15 @@ summary.gear-start-callout-title::after {
 .enroll-card .btn {
   align-self: flex-start;
   margin-top: 4px;
+  margin-bottom: 16px;
+  line-height: 1.4; /* the link and the button end up the same height */
 }
 .enroll-card .enroll-checkout-form {
   margin: 4px 0 16px;
 }
 .enroll-card .enroll-checkout-form .btn {
   margin-top: 0;
+  margin-bottom: 0;
 }
 .enroll-card .pay-small {
   margin-bottom: 8px;
@@ -3851,16 +3854,13 @@ summary.gear-start-callout-title::after {
   }
 }
 @media (max-width: 899px) {
-  .enroll-card--trial .enroll-card-photo {
-    order: -1;
-  }
   .enroll-facts {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
   .enroll-jump {
     display: block;
-    margin: 22px 0 0;
+    margin: 0 0 18px;
   }
   .enroll-cards,
   .enroll-steps,
@@ -3883,7 +3883,7 @@ summary.gear-start-callout-title::after {
     margin-bottom: 20px;
   }
   .enroll-facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 0;
     border: 1px solid rgba(122, 154, 109, 0.45);
     border-radius: 12px;
@@ -3892,16 +3892,19 @@ summary.gear-start-callout-title::after {
   .enroll-facts li {
     border: none;
     border-radius: 0;
-    padding: 9px 16px;
+    padding: 8px 12px;
   }
-  .enroll-facts li + li {
+  .enroll-facts li:nth-child(even) {
+    border-left: 1px solid rgba(122, 154, 109, 0.3);
+  }
+  .enroll-facts li:nth-child(n+3) {
     border-top: 1px solid rgba(122, 154, 109, 0.3);
   }
   .enroll-facts strong {
-    font-size: 0.98rem;
+    font-size: 0.9rem;
   }
   .enroll-facts span {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
   }
   .enroll-card .enroll-checkout-form {
     align-self: stretch;
@@ -4321,31 +4324,46 @@ summary.gear-start-callout-title::after {
 #morning {
   padding-top: 8px;
 }
-/* on computers the morning still reads straight down, and each step's
-   photos sit beside its words instead of under them, so they add no height
-   (only from 1000 pixels up, so the words keep enough room) */
-@media (min-width: 1000px) {
-  #morning .timeline {
-    max-width: 960px;
-  }
-  #morning .tl-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 390px;
-    grid-template-rows: auto 1fr; /* any extra height goes below the words */
-    column-gap: 40px;
-    align-content: start;
-  }
-  #morning .tl-body > h3,
-  #morning .tl-body > p {
-    grid-column: 1;
-  }
-  #morning .tl-body > .photo-strip {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    margin-top: 4px;
-    align-self: start;
-  }
+/* each step of the morning is a dropdown: only the time and title show until
+   someone taps it, then the words and photos open underneath */
+#morning .tl-body {
+  padding-bottom: 14px;
 }
+.tl-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.tl-details summary::-webkit-details-marker {
+  display: none;
+}
+.tl-details summary h3 {
+  margin: 0;
+}
+.tl-details summary::after {
+  content: '+';
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--sage-text);
+  flex-shrink: 0;
+}
+.tl-details[open] > summary::after {
+  content: '\2212';
+}
+.tl-details summary:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: rgba(46, 94, 46, .35);
+  text-underline-offset: 3px;
+}
+.tl-detail {
+  padding-top: 6px;
+}
+
 /* tall photo of a person in a square tile: keep the face and hands in view */
 .photo-strip img.photo-strip-face {
   object-position: center 35%;
