@@ -127,6 +127,9 @@ function checkoutSettings(now, origin, isAutopay) {
 
   const settings = {
     mode: "subscription",
+    // Stripe's button wording can't be custom. "subscribe" is the closest to "Enroll"
+    // (the default said "Pay and start trial"). Subscription mode only allows pay or subscribe.
+    submit_type: "subscribe",
     line_items: [{ price: PRICES.monthly, quantity: 1 }],
     payment_method_collection: "always",
     subscription_data: {
