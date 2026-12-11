@@ -184,6 +184,15 @@ Exception the owner chose to keep: "That's where my love of early childhood firs
 - The calendar PDF circles Thursday, September 3, 2026 as the first class day, while every other class day is a Wednesday. It is probably a typo, so fix it the next time the PDF is remade.
 - How the site was checked: the free axe-core checker run in a headless browser against every page at phone (390 px) and computer (1280 px) widths, from a scratch folder outside the project (never add it to the site). Text over photos needs its own check: hide the words and measure the pixels behind them.
 
+## Privacy pages (December 11, 2026, draft, not published yet)
+
+- The owner asked about a privacy page once the forms moved off Jotform onto the site. Two pages were drafted, modeled on the Accessibility page (same layout classes): `privacy.html` (everything) and `health-privacy.html` (only the health information). Both are linked at the end of the footer link row on every page, after Accessibility, so any new page needs those two footer links too. Both are in the sitemap.
+- Why two: the enrollment and trial forms ask about allergies, medical conditions, and special needs, which Washington's My Health My Data Act counts as consumer health data, with no size cutoff for small businesses. That law wants its own health data privacy policy, linked from the homepage, and the guidance found says it should be separate from a general privacy policy. Claude could not open the Attorney General's guidance or the law itself from the cloud workspace (blocked), so this came from search results and summaries. The owner was told to have her insurance agent or a lawyer glance at both pages, along with the waiver.
+- No Terms page on purpose. The owner's husband's site (keepsake.systems) has one, but class rules already live in the waiver, the Family Handbook, and the FAQ payment and refund answers. The Privacy page ends by pointing to those.
+- Things the owner was asked to confirm before publishing: that Katelyn sees the forms or at least the allergy and medical details, the "delete forms within a year after you leave" promise, that she keeps family info nowhere else (like a Google Sheet or a notes app), and her email provider. If any of those change, update both pages.
+- Keep these pages true when the site changes: what each form asks, who sees it (Stripe, Netlify, email provider, Katelyn), no ads or tracking cookies (adding analytics or an embed would need a new line), Google Fonts, the browser remembering the email and child's name between the form and the waiver (`js/enroll-forms.js`), Gear Guide affiliate links, and the photo promise (matches the FAQ "Do you post photos of the kids?" answer and the enrollment form choice).
+- After publishing, the owner can add the Privacy page link in Stripe (Settings, Business, Public details, privacy policy) so it shows on checkout pages and receipts.
+
 ## Before publishing
 
 - Preview changed pages at phone and computer widths and make sure nothing scrolls sideways on phones.
