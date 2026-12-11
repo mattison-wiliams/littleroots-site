@@ -55,105 +55,65 @@
 
   <main id="main-content">
 
-  <section class="register-hero">
-    <picture>
-      <source media="(max-width: 700px)" srcset="images/register-hero-bubbles-sm.jpg">
-      <img
-        src="images/register-hero-bubbles.jpg"
-        alt="Toddlers reach up to catch giant bubbles a teacher is making in the forest"
-        class="register-hero-img"
-      >
-    </picture>
-    <div class="register-hero-overlay"></div>
+  <section class="enroll-top">
     <div class="container">
       <h1>Enroll in Little Roots</h1>
-      <p class="subtitle">We&rsquo;re so glad you&rsquo;re here! Here&rsquo;s how to join us at Little Roots.</p>
+      <p class="enroll-top-lead">We&rsquo;re so glad you&rsquo;re here! A few spots are open right now, and you can join anytime.</p>
+      <ul class="enroll-facts">
+        <li><strong>Wednesdays, 9:30 to 11 AM</strong><span>Rain or shine, year round</span></li>
+        <li><strong>McCollum Park</strong><span>In Everett</span></li>
+        <li><strong>Ages 1 to 3</strong><span>Welcome until they turn 4</span></li>
+        <li><strong>Up to 15 families</strong><span>A parent or caregiver stays</span></li>
+      </ul>
+      <p class="enroll-jump"><a href="#enroll" class="btn btn-outline register-jump-btn">Already know you&rsquo;re joining? Skip ahead and enroll now.</a></p>
     </div>
   </section>
 
-  <section class="section register-signup">
-    <div class="container register-content">
+  <section class="section enroll-choices">
+    <div class="container">
+      <div class="enroll-cards">
 
-      <p class="register-steps-intro register-intro-lead">We meet every Wednesday from 9:30 to 11 AM at McCollum Park in Everett, rain or shine. It&rsquo;s a small group of up to 15 families with kids ages 1 to 3 (three year olds are welcome until they turn 4), and a parent or caregiver stays for the whole class.</p>
-      <p class="register-steps-intro">A few spots are open right now, and you can join anytime!</p>
-      <p class="register-steps-intro register-jump"><a href="#enroll" class="btn btn-outline register-jump-btn">Already know you&rsquo;re joining? Skip ahead and enroll now.</a></p>
+        <div class="enroll-card enroll-card--trial">
+          <div class="enroll-card-body">
+            <h2 id="trial">Start With a Trial Class</h2>
+            <p class="pay-price">$15 for one morning</p>
+            <p>Most families start by trying one morning with us. If you enroll after, the rest of that month is $24 for each class left, up to $74.</p>
+            <p>Please book by 3 PM Tuesday so I can email you the meeting spot in time.</p>
+            <a href="/book-trial" class="btn btn-rust" rel="nofollow">Book a trial class</a>
+          </div>
+          <img src="images/morning-gathering-story.jpg" alt="A teacher kneeling in the forest, holding up a fall picture book with a skunk on the page while toddlers in rain gear watch" class="enroll-card-photo" width="1000" height="750">
+        </div>
 
-      <div class="register-card register-card--photo">
-      <img src="images/morning-gathering-story.jpg" alt="A teacher kneeling in the forest, holding up a fall picture book with a skunk on the page while toddlers in rain gear watch" class="register-card-photo" width="1000" height="750" loading="lazy">
-      <div class="register-card-body">
-      <h2 class="register-steps-title" id="trial">Start With a Trial Class</h2>
-      <div class="register-trial">
-        <p class="register-steps-intro">Most families start by trying one morning with us for $15. If you enroll after, the rest of that month is $24 for each class left, up to $74. Please book by 3 PM Tuesday so I can email you the meeting spot in time.</p>
-        <a href="/book-trial" class="btn btn-rust" rel="nofollow">Book a trial class</a>
-      </div>
-      </div>
+        <div class="enroll-card enroll-card--enroll" id="enroll">
+          <div class="enroll-card-body">
+            <h2 id="pay">Monthly Tuition</h2>
+            <p class="pay-price">$99 a month</p>
+            <p>A 90 minute class every Wednesday, year round, <a href="/cold-weather">rain or shine</a>. Over the year, that&rsquo;s under $24 a class.</p>
+            <p>Starting partway through a month? Your first month is just $24 for each class left, up to $74. You&rsquo;ll see exactly what&rsquo;s due before you pay.</p>
+            <p>After your first month, tuition comes out automatically on the 1st, and you stay enrolled month to month until you tell me otherwise. Cancel anytime with two weeks&rsquo; notice before the 1st.</p>
+            <form action="/start-tuition" method="post" class="enroll-checkout-form">
+              <button type="submit" class="btn btn-rust">Enroll now</button>
+            </form>
+            <p class="pay-small">Siblings are $49 a month each, starting on the 1st, so their first partial month is free. You can add them when you pay. Older siblings can tag along for free, or join in fully with their own materials at the sibling price.</p>
+            <p class="pay-small">Right after you pay, you&rsquo;ll fill out a short form about your child and sign our waiver. Payments go through Stripe.</p>
+          </div>
+        </div>
+
       </div>
 
-      <blockquote class="testimonial testimonial--inline">
+      <blockquote class="testimonial testimonial--inline enroll-quote">
         <p class="testimonial-quote">&ldquo;As always, it&rsquo;s so wonderful to be outside and spend time with so many wonderful parents. Little Roots is definitely a treasure and something we look forward to every week.&rdquo;</p>
         <footer class="testimonial-attribution">Little Roots parent</footer>
       </blockquote>
-
     </div>
   </section>
 
-  <section class="section register-section-tight">
-    <div class="container register-content">
+  <section class="section enroll-more">
+    <div class="container">
 
-      <h2 class="register-steps-title" id="pay">Tuition</h2>
+      <h2 class="register-steps-title">After You Enroll</h2>
 
-      <div class="pay-options pay-options--single">
-        <div class="pay-card">
-          <h3>Monthly</h3>
-          <p class="pay-price">$99 a month</p>
-          <p>A 90 minute class every Wednesday, year round, <a href="/cold-weather">rain or shine</a>. Over the year, that&rsquo;s under $24 a class.</p>
-          <p>Starting partway through a month? Your first month is just $24 for each class left, up to $74.</p>
-          <p>After your first month, tuition comes out automatically on the 1st. Cancel anytime with two weeks&rsquo; notice before the 1st.</p>
-          <p class="pay-small">Siblings are $49 a month each, starting on the 1st, so their first partial month is free. Older siblings can tag along for free, or join in fully with their own materials at the sibling price.</p>
-        </div>
-      </div>
-
-      <div class="register-payment">
-        <div class="payment-option">
-          <h3>Planning ahead?</h3>
-          <p>A term pass covers three months of classes, paid up front, for less than paying monthly. Spring passes go on sale in February. Already paying monthly? See <a href="/faq.html#term-passes">term passes in our FAQ</a> for how switching works.</p>
-          <ul class="term-list">
-            <li><strong>Spring</strong><span>March 3 to May 26, 2027</span><span class="term-price">$269, save $28</span></li>
-            <li><strong>Summer</strong><span>June 2 to August 25, 2027</span><span class="term-price">$269, save $28</span></li>
-          </ul>
-          <p class="term-calendar-link">See every class date on our <a href="/Little-Roots-Calendar-2026-2027.pdf" target="_blank">2026 to 2027 calendar<span class="sr-only"> (opens in new tab)</span></a>.</p>
-        </div>
-      </div>
-
-      <p class="register-form-note register-steps-intro">Refer a friend who enrolls, and you&rsquo;ll get $25 off your next month.</p>
-
-
-    </div>
-  </section>
-
-  <section class="section register-section-tight">
-    <div class="container register-content">
-
-      <div class="register-card register-card--enroll">
-      <h2 class="register-steps-title" id="enroll">Ready to Enroll?</h2>
-      <div class="register-trial">
-        <p class="register-steps-intro">You&rsquo;ll see exactly what&rsquo;s due before you pay, and then you&rsquo;ll fill out a short form about your child and sign our waiver. You stay enrolled month to month until you tell me otherwise.</p>
-        <form action="/start-tuition" method="post" class="enroll-checkout-form">
-          <button type="submit" class="btn btn-rust">Enroll now</button>
-        </form>
-        <p class="step-small">Payments go through Stripe. Enrolling more than one child? You can add siblings when you pay.</p>
-      </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section register-section-tight">
-    <div class="container register-content">
-
-      <h2 class="register-steps-title register-after-title">After You Enroll</h2>
-
-      <ol class="register-steps">
+      <ol class="register-steps enroll-steps">
         <li>
           <span class="step-number" aria-hidden="true">1</span>
           <div>
@@ -162,20 +122,31 @@
             <p class="step-small">Don&rsquo;t see it? Check your spam folder and add <a href="mailto:hello@littleroots.school">hello@littleroots.school</a> to your contacts.</p>
           </div>
         </li>
-        <li class="step--photo">
+        <li>
           <span class="step-number" aria-hidden="true">2</span>
           <div>
             <h3>Pack your bag</h3>
             <p>Our <a href="/recommended/">Gear Guide</a> has everything you&rsquo;ll need, plus family discounts like 25% off OAKI orders over $29.99. Come ready to get muddy.</p>
             <p class="step-small">Joining in the colder months? See <a href="/cold-weather">Cold and Wet Weather</a> for how we set up class, plus tips to keep your family comfortable.</p>
           </div>
-          <div class="step-photo-wrap">
-            <img src="images/first-session-rain-suit.jpg" alt="A toddler in a pink rain suit and sneakers crouching on a wet forest trail with muddy hands" class="step-photo" width="800" height="1000" loading="lazy">
-          </div>
         </li>
       </ol>
 
-      <details class="faq-item register-themes">
+      <div class="enroll-extras">
+        <div class="register-payment">
+          <div class="payment-option">
+            <h3>Planning ahead?</h3>
+            <p>A term pass covers three months of classes, paid up front, for less than paying monthly. Spring passes go on sale in February. Already paying monthly? See <a href="/faq.html#term-passes">term passes in our FAQ</a> for how switching works.</p>
+            <ul class="term-list">
+              <li><strong>Spring</strong><span>March 3 to May 26, 2027</span><span class="term-price">$269, save $28</span></li>
+              <li><strong>Summer</strong><span>June 2 to August 25, 2027</span><span class="term-price">$269, save $28</span></li>
+            </ul>
+            <p class="term-calendar-link">See every class date on our <a href="/Little-Roots-Calendar-2026-2027.pdf" target="_blank">2026 to 2027 calendar<span class="sr-only"> (opens in new tab)</span></a>.</p>
+          </div>
+        </div>
+
+        <div class="enroll-extras-side">
+          <details class="faq-item register-themes">
         <summary class="faq-question">What are the themes this winter?</summary>
         <div class="faq-answer">
           <ul class="theme-list">
@@ -192,8 +163,10 @@
           </ul>
         </div>
       </details>
-
-      <p class="register-perks-more">Have questions? Check out <a href="faq.html">our FAQ</a> or our <a href="/Little-Roots-Family-Handbook.pdf" target="_blank">Family Handbook<span class="sr-only"> (opens in new tab)</span></a>.</p>
+          <p class="enroll-note">Refer a friend who enrolls, and you&rsquo;ll get $25 off your next month.</p>
+          <p class="enroll-note">Have questions? Check out <a href="faq.html">our FAQ</a> or our <a href="/Little-Roots-Family-Handbook.pdf" target="_blank">Family Handbook<span class="sr-only"> (opens in new tab)</span></a>.</p>
+        </div>
+      </div>
 
     </div>
   </section>
