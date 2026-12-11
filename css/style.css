@@ -456,113 +456,6 @@ img {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
-/* ===== About: Hero ===== */
-.about-hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 480px;
-  display: flex;
-  align-items: flex-end;
-  padding: 0;
-}
-
-.about-hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  z-index: 0;
-}
-
-.about-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,.12) 0%,
-    rgba(0,0,0,.12) 35%,
-    rgba(0,0,0,.7) 100%
-  );
-}
-
-.about-hero .container {
-  position: relative;
-  z-index: 2;
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
-}
-
-.about-hero h1 {
-  color: var(--cream);
-  font-size: 4rem;
-  margin-bottom: 12px;
-}
-
-.about-hero .subtitle {
-  text-shadow: 0 1px 8px rgba(0,0,0,.6);
-  color: rgba(255,249,240,.95);
-  font-style: italic;
-  font-size: 1.1rem;
-  max-width: 480px;
-  margin: 0;
-}
-
-/* ===== Gear: Hero ===== */
-.gear-hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 440px;
-  display: flex;
-  align-items: flex-end;
-  padding: 0;
-}
-
-.gear-hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 40%;
-  z-index: 0;
-}
-
-.gear-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,.08) 0%,
-    rgba(0,0,0,.02) 35%,
-    rgba(0,0,0,.58) 100%
-  );
-}
-
-.gear-hero .container {
-  position: relative;
-  z-index: 2;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
-}
-
-.gear-hero h1 {
-  color: var(--cream);
-  font-size: 4rem;
-  margin-bottom: 10px;
-}
-
-.gear-hero .subtitle {
-  color: rgba(255,249,240,.88);
-  font-style: italic;
-  font-size: 1.1rem;
-  max-width: 480px;
-  margin: 0;
-}
-
 /* ===== Jump bar under the hero (Stations, FAQ, Gear) ===== */
 .quicknav {
   position: sticky;
@@ -840,10 +733,6 @@ img {
 
 /* ===== Cold and Wet Weather page ===== */
 /* banner reuses the Gear Guide hero; keep the toddler in view at the bottom of the photo */
-.weather-hero .gear-hero-img {
-  object-position: center 100%;
-}
-
 .weather-intro {
   padding: 48px 0 8px;
 }
@@ -1107,170 +996,6 @@ img {
   .gear-checklist {
     grid-template-columns: 1fr;
   }
-}
-
-/* ===== Approach: Hero ===== */
-.approach-hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 480px;
-  display: flex;
-  align-items: flex-end;
-  padding: 0;
-}
-
-.approach-hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  z-index: 0;
-}
-
-.approach-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,.08) 0%,
-    rgba(0,0,0,.14) 30%,
-    rgba(0,0,0,.50) 58%,
-    rgba(0,0,0,.74) 100%
-  );
-}
-
-.approach-hero .container {
-  position: relative;
-  z-index: 2;
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
-}
-
-.approach-hero h1 {
-  color: var(--cream);
-  font-size: 4rem;
-  margin-bottom: 12px;
-}
-
-.approach-hero .subtitle {
-  color: rgba(255,249,240,.88);
-  font-style: italic;
-  font-size: 1.1rem;
-  max-width: 480px;
-  margin: 0;
-}
-
-/* ===== Register: Hero ===== */
-.register-hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 480px;
-  display: flex;
-  align-items: flex-end;
-  padding: 0;
-}
-
-.register-hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* keep the bubbles and reaching toddlers in view on wide screens */
-  object-position: center 38%;
-  z-index: 0;
-}
-
-.register-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,.08) 0%,
-    rgba(0,0,0,.14) 30%,
-    rgba(0,0,0,.50) 58%,
-    rgba(0,0,0,.74) 100%
-  );
-}
-
-.register-hero .container {
-  position: relative;
-  z-index: 2;
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
-}
-
-.register-hero h1 {
-  color: var(--cream);
-  font-size: 4rem;
-  margin-bottom: 12px;
-}
-
-.register-hero .subtitle {
-  color: rgba(255,249,240,.88);
-  font-style: italic;
-  font-size: 1.1rem;
-  max-width: 480px;
-  margin: 0;
-}
-
-/* ===== FAQ: Hero ===== */
-.faq-hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 480px;
-  display: flex;
-  align-items: flex-end;
-  padding: 0;
-}
-
-.faq-hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* sign fills most of the frame; keep it centred with a slight upward lean so "FOREST LOOP TRAIL" text stays visible above the overlay */
-  object-position: center 40%;
-  z-index: 0;
-}
-
-.faq-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,.08) 0%,
-    rgba(0,0,0,.14) 30%,
-    rgba(0,0,0,.50) 58%,
-    rgba(0,0,0,.74) 100%
-  );
-}
-
-.faq-hero .container {
-  position: relative;
-  z-index: 2;
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
-}
-
-.faq-hero h1 {
-  color: var(--cream);
-  font-size: 4rem;
-  margin-bottom: 12px;
-}
-
-.faq-hero .subtitle {
-  color: rgba(255,249,240,.88);
-  font-style: italic;
-  font-size: 1.1rem;
-  max-width: 480px;
-  margin: 0;
 }
 
 /* ===== Sections ===== */
@@ -2482,47 +2207,6 @@ img {
     margin-bottom: 0;
   }
 
-  .about-hero,
-  .approach-hero,
-  .register-hero,
-  .faq-hero {
-    min-height: 360px;
-  }
-
-  /* darker bottom on phones so the title stays readable over the bubbles */
-  .register-hero-overlay {
-    background: linear-gradient(
-      to bottom,
-      rgba(0,0,0,.15) 0%,
-      rgba(0,0,0,.35) 35%,
-      rgba(0,0,0,.72) 100%
-    );
-  }
-
-  .register-hero h1,
-  .register-hero .subtitle {
-    text-shadow: 0 2px 8px rgba(0,0,0,.45);
-  }
-
-  .gear-hero {
-    min-height: 340px;
-  }
-
-  /* darker bottom on phones so the italic line stays readable over the trail */
-  .gear-hero-overlay {
-    background: linear-gradient(
-      to bottom,
-      rgba(0,0,0,.12) 0%,
-      rgba(0,0,0,.3) 35%,
-      rgba(0,0,0,.72) 100%
-    );
-  }
-
-  .gear-hero h1,
-  .gear-hero .subtitle {
-    text-shadow: 0 2px 8px rgba(0,0,0,.45);
-  }
-
   /* stack the links onto a second line on phones so they all show */
   .quicknav-inner {
     flex-wrap: wrap;
@@ -2541,14 +2225,6 @@ img {
 
   .gear-start-callout {
     padding: 20px;
-  }
-
-  .about-hero h1,
-  .gear-hero h1,
-  .approach-hero h1,
-  .register-hero h1,
-  .faq-hero h1 {
-    font-size: 2.8rem;
   }
 
   /* Wordmark: Lora is wider than the old Caveat, so the single-line
@@ -2871,10 +2547,6 @@ img {
   margin-bottom: 28px;
 }
 
-.register-intro-lead {
-  margin-bottom: 12px;
-}
-
 .register-steps {
   list-style: none;
   padding: 0;
@@ -2942,12 +2614,6 @@ img {
 .register-form-area {
   margin: 8px 0 40px;
   text-align: center;
-}
-
-.register-form-note {
-  margin-top: 12px;
-  font-size: 0.9rem;
-  color: var(--sage-text);
 }
 
 .register-payment {
@@ -3043,13 +2709,6 @@ img {
   }
 
   .hero h1 {
-    font-size: 2.2rem;
-  }
-
-  .gear-hero h1,
-  .approach-hero h1,
-  .register-hero h1,
-  .faq-hero h1 {
     font-size: 2.2rem;
   }
 
@@ -3237,14 +2896,6 @@ img {
 }
 
 /* ===== Register: new flow ===== */
-.register-signup {
-  padding-bottom: 48px;
-}
-
-.register-signup .register-form-area {
-  margin: 0 0 28px;
-}
-
 .register-trial-jump {
   margin-top: 6px;
   font-size: 0.95rem;
@@ -3254,19 +2905,7 @@ img {
   color: var(--forest-green);
 }
 
-.pay-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: start;
-  margin-bottom: 24px;
-}
-
 /* only one payment card showing (between term pass sales) */
-.pay-options--single {
-  grid-template-columns: 1fr;
-}
-
 .pay-december {
   margin: 0 0 24px;
   padding: 24px 26px;
@@ -3289,15 +2928,6 @@ img {
   margin-top: 10px;
 }
 
-.pay-card .pay-dates {
-  margin: 0 0 14px;
-  padding-left: 20px;
-}
-
-.pay-card .pay-dates li {
-  margin-bottom: 8px;
-}
-
 .pay-current {
   margin-top: 20px;
   padding: 16px 20px;
@@ -3318,21 +2948,8 @@ img {
   color: var(--forest-green);
 }
 
-.pay-card {
-  background-color: var(--cream);
-  border: 1px solid rgba(122, 154, 109, 0.35);
-  border-radius: 14px;
-  padding: 26px 24px;
-}
-
 .pay-card--pass {
   border: 2px solid var(--forest-green);
-}
-
-.pay-card h3 {
-  font-size: 1.3rem;
-  color: var(--forest-green);
-  margin-bottom: 4px;
 }
 
 .pay-price {
@@ -3349,40 +2966,6 @@ img {
   margin-left: 6px;
 }
 
-.pay-card p {
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.pay-card .pay-step {
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.pay-card .btn {
-  margin-bottom: 14px;
-}
-
-.pay-card .pay-small {
-  font-size: 0.88rem;
-  color: var(--sage-text);
-  margin-bottom: 0;
-}
-
-.register-trial {
-  text-align: center;
-}
-
-.register-trial .trial-text {
-  margin-bottom: 22px;
-}
-
-@media (max-width: 700px) {
-  .pay-options {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Gear page closing boots banner heading matches the other pages */
 .page-recommended .crown-photo-section .section-title {
   font-family: 'Caveat', cursive;
@@ -3392,10 +2975,6 @@ img {
 }
 
 /* ===== Stations page ===== */
-.stations-hero .approach-hero-img {
-  object-position: center 40%;
-}
-
 .belief-block .station-builds {
   margin-top: 16px;
   padding-top: 14px;
@@ -3666,10 +3245,6 @@ summary.gear-start-callout-title::after {
 
 /* ===== Tutoring page (direct link only, not in the menu) ===== */
 /* banner reuses the Gear Guide hero; keep Mattison in view */
-.tutor-banner .gear-hero-img {
-  object-position: center 58%;
-}
-
 .tutor-intro {
   text-align: center;
   padding: 48px 0 56px;
@@ -3822,18 +3397,6 @@ summary.gear-start-callout-title::after {
 }
 
 @media (max-width: 640px) {
-  .tutor-banner h1 {
-    font-size: 3rem;
-  }
-
-  .tutor-banner {
-    min-height: 440px;
-  }
-
-  .tutor-banner .gear-hero-img {
-    object-position: center 30%;
-  }
-
   .tutor-intro {
     padding: 36px 0 44px;
   }
@@ -4078,10 +3641,6 @@ summary.gear-start-callout-title::after {
   margin-top: 18px;
 }
 
-.register-after-title {
-  margin-top: 64px;
-}
-
 /* tutoring page: "I can" steps under each example goal */
 .weather-tips .tutor-goal-steps {
   list-style: disc;
@@ -4131,18 +3690,6 @@ summary.gear-start-callout-title::after {
 }
 
 /* Enroll page: trial and enroll cards, lighter jump button, tighter spacing (December 2026) */
-.register-jump {
-  margin-bottom: 36px;
-}
-.register-jump .register-jump-btn {
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 12px 28px;
-  color: var(--forest-green);
-}
-.register-jump .register-jump-btn:hover {
-  color: var(--cream);
-}
 .register-card {
   background-color: var(--sage-light);
   border-radius: 14px;
@@ -4168,9 +3715,6 @@ summary.gear-start-callout-title::after {
   padding-top: 24px;
   padding-bottom: 24px;
 }
-.register-section-tight .register-after-title {
-  margin-top: 24px;
-}
 .register-section-tight:last-of-type {
   padding-bottom: 56px;
 }
@@ -4178,137 +3722,15 @@ summary.gear-start-callout-title::after {
   .register-card {
     padding: 28px 20px;
   }
-  .register-jump .register-jump-btn {
-    padding: 12px 20px;
   }
-}
 /* Enroll page: small Caveat headings were hard to read, so they're a little bigger */
 .register-steps h3 {
   font-size: 1.45rem;
   margin: 0 0 4px;
 }
-.pay-card h3 {
-  font-size: 1.6rem;
-}
 .payment-option h3 {
   font-size: 1.55rem;
 }
-/* Enroll page: photos in the trial card and the Pack your bag step */
-.register-card-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 24px;
-}
-.register-steps .step-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 300px;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 85%;
-  border-radius: 10px;
-  margin-top: 14px;
-}
-@media (min-width: 760px) {
-  .register-card--photo {
-    display: grid;
-    grid-template-columns: 5fr 6fr;
-    gap: 32px;
-    align-items: center;
-  }
-  .register-card--photo .register-card-photo {
-    aspect-ratio: 4 / 5;
-    margin-bottom: 0;
-  }
-  .register-card--photo .register-steps-title,
-  .register-card--photo .register-steps-intro {
-    text-align: left;
-  }
-  .register-card--photo .register-trial {
-    text-align: left;
-  }
-}
-/* Enroll page: photos run to the edge of their cards (December 10, 2026) */
-.register-card--photo {
-  padding: 0;
-  overflow: hidden;
-}
-.register-card--photo .register-card-photo {
-  border-radius: 0;
-  aspect-ratio: 3 / 2;
-  object-position: center 40%;
-  margin: 0;
-}
-.register-card--photo .register-card-body {
-  padding: 28px 20px 32px;
-}
-.register-steps .step--photo {
-  flex-wrap: wrap;
-  overflow: hidden;
-  padding-bottom: 0;
-}
-.register-steps .step--photo > div:not(.step-photo-wrap) {
-  flex: 1 1 0;
-}
-.register-steps .step-photo-wrap {
-  flex: 0 0 calc(100% + 40px);
-  margin: 6px -20px 0;
-}
-.register-steps .step--photo .step-photo {
-  max-width: none;
-  margin: 0;
-  border-radius: 0;
-  aspect-ratio: 4 / 3;
-  object-position: 45% 80%;
-}
-@media (min-width: 760px) {
-  .register-card--photo {
-    gap: 0;
-    align-items: stretch;
-  }
-  .register-card--photo .register-card-photo {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 400px;
-    object-position: center;
-  }
-  .register-card--photo .register-card-body {
-    align-self: center;
-    padding: 36px 36px 36px 40px;
-  }
-  .register-steps .step--photo {
-    flex-wrap: nowrap;
-    align-items: stretch;
-    padding: 20px;
-  }
-  .register-steps .step-photo-wrap {
-    position: relative;
-    flex: 0 0 32%;
-    margin: -20px -20px -20px 4px;
-    min-height: 220px;
-  }
-  .register-steps .step--photo .step-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
-@media (min-width: 760px) {
-  .register-card--photo {
-    grid-template-columns: 1fr 1fr;
-  }
-  .register-card--photo .register-card-photo {
-    object-position: 80% center;
-  }
-}
-
 /* Enroll page: the "Enroll now" button is a small form that opens Stripe checkout (December 2026) */
 .enroll-checkout-form {
   margin: 0;
@@ -4711,4 +4133,115 @@ summary.gear-start-callout-title::after {
     align-self: stretch;
     text-align: center;
   }
+}
+
+/* ===== Page title beside a photo (inner pages, December 11, 2026) =====
+   Replaced the full-width photo banners with dark overlays, which the owner
+   felt looked like a blog. The words sit on cream, and the photo shows more
+   of the moment because it isn't squeezed into a thin strip. */
+.page-head {
+  padding: 40px 0 44px;
+}
+.page-head-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.page-head h1 {
+  font-size: 4rem;
+  margin-bottom: 12px;
+}
+.page-head .subtitle,
+.page-head .tutor-intro-text {
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--warm-brown);
+  max-width: 480px;
+  margin: 0;
+}
+.page-head .tutor-intro-text {
+  font-size: 1.1rem;
+  max-width: none;
+}
+.page-head .tutor-top-btn {
+  margin-top: 22px;
+}
+.page-head-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 50%;
+  border-radius: 18px;
+}
+.page-head--about .page-head-photo img {
+  object-position: center 60%;
+}
+.page-head--approach .page-head-photo img {
+  object-position: center 45%;
+}
+.page-head--gear .page-head-photo img {
+  object-position: center 60%;
+}
+.page-head--weather .page-head-photo img {
+  object-position: center 100%;
+}
+@media (max-width: 1099px) {
+  .page-head-inner {
+    gap: 40px;
+  }
+  .page-head h1 {
+    font-size: 3.2rem;
+  }
+}
+/* Tutoring: the credentials list is now the first thing under the jump bar */
+.tutor-intro .tutor-creds:first-child {
+  margin-top: 0;
+}
+.tutor-intro {
+  padding-top: 40px;
+}
+@media (max-width: 899px) {
+  .page-head {
+    padding: 28px 0 32px;
+  }
+  .page-head-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    text-align: center;
+  }
+  .page-head h1 {
+    font-size: 3.2rem;
+  }
+  .page-head .subtitle,
+  .page-head .tutor-intro-text {
+    margin: 0 auto;
+    max-width: 600px;
+  }
+}
+@media (max-width: 600px) {
+  .page-head {
+    padding: 24px 0 28px;
+  }
+  .page-head h1 {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+  }
+  .page-head .subtitle,
+  .page-head .tutor-intro-text {
+    font-size: 1.05rem;
+  }
+  .page-head-photo img {
+    border-radius: 14px;
+  }
+  .tutor-intro {
+    padding-top: 28px;
+  }
+}
+/* the first section right under the page title doesn't need the full gap */
+.page-head + .section {
+  padding-top: 24px;
 }
