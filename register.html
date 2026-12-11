@@ -76,7 +76,7 @@
 
       <p class="register-steps-intro register-intro-lead">We meet every Wednesday from 9:30 to 11 AM at McCollum Park in Everett, rain or shine. It&rsquo;s a small group of up to 15 families with kids ages 1 to 3 (three year olds are welcome until they turn 4), and a parent or caregiver stays for the whole class.</p>
       <p class="register-steps-intro">A few spots are open right now, and you can join anytime!</p>
-      <p class="register-steps-intro register-jump"><a href="https://form.jotform.com/260988436810062" class="btn btn-outline register-jump-btn" target="_blank" rel="noopener noreferrer">Already know you&rsquo;re joining? Jump to the enrollment form.<span class="sr-only"> (opens in new tab)</span></a></p>
+      <p class="register-steps-intro register-jump"><a href="#enroll" class="btn btn-outline register-jump-btn">Already know you&rsquo;re joining? Skip ahead and enroll now.</a></p>
 
       <div class="register-card register-card--photo">
       <img src="images/morning-gathering-story.jpg" alt="A teacher kneeling in the forest, holding up a fall picture book with a skunk on the page while toddlers in rain gear watch" class="register-card-photo" width="1000" height="750" loading="lazy">
@@ -108,8 +108,8 @@
           <p class="pay-price">$99 a month</p>
           <p>A 90 minute class every Wednesday, year round, <a href="/cold-weather">rain or shine</a>. Over the year, that&rsquo;s under $24 a class.</p>
           <p>Starting partway through a month? Your first month is just $24 for each class left, up to $74.</p>
-          <p>Nothing to pay on this page. I&rsquo;ll email you a payment link for your first month, and after that, tuition charges automatically on the 1st of each month. Cancel anytime with two weeks&rsquo; notice before the 1st.</p>
-          <p class="pay-small">Siblings are $49 a month each. Older siblings can tag along for free, or join in fully with their own materials at the sibling price.</p>
+          <p>You can enroll and pay right on this page. After your first month, tuition charges automatically on the 1st of each month. Cancel anytime with two weeks&rsquo; notice before the 1st.</p>
+          <p class="pay-small">Siblings are $49 a month each, starting on the 1st, so their first partial month is free. Older siblings can tag along for free, or join in fully with their own materials at the sibling price.</p>
         </div>
       </div>
 
@@ -137,9 +137,11 @@
       <div class="register-card register-card--enroll">
       <h2 class="register-steps-title" id="enroll">Ready to Enroll?</h2>
       <div class="register-trial">
-        <p class="register-steps-intro">Fill out the enrollment form once and you stay enrolled month to month until you tell me otherwise. It&rsquo;s a separate form from the trial booking.</p>
-        <a href="https://form.jotform.com/260988436810062" class="btn btn-rust" target="_blank" rel="noopener noreferrer">Open the enrollment form<span class="sr-only"> (opens in new tab)</span></a>
-        <p class="step-small">Already filled it out? You&rsquo;re all set.</p>
+        <p class="register-steps-intro">Sign up and pay online in a few minutes. You&rsquo;ll see exactly what&rsquo;s due today before you pay, and then you&rsquo;ll fill out a short enrollment form about your child. You stay enrolled month to month until you tell me otherwise.</p>
+        <form action="/start-tuition" method="post" class="enroll-checkout-form">
+          <button type="submit" class="btn btn-rust">Enroll now</button>
+        </form>
+        <p class="step-small">Payment is handled securely by Stripe. Enrolling more than one child? You can add siblings on the checkout page.</p>
       </div>
       </div>
 
@@ -167,15 +169,8 @@
             <p class="step-small">Don&rsquo;t see it? Check your spam folder and add <a href="mailto:hello@littleroots.school">hello@littleroots.school</a> to your contacts.</p>
           </div>
         </li>
-        <li>
-          <span class="step-number" aria-hidden="true">3</span>
-          <div>
-            <h3>Pay your first month</h3>
-            <p>Watch for my email with your payment link.</p>
-          </div>
-        </li>
         <li class="step--photo">
-          <span class="step-number" aria-hidden="true">4</span>
+          <span class="step-number" aria-hidden="true">3</span>
           <div>
             <h3>Pack your bag</h3>
             <p>Our <a href="/recommended/">Gear Guide</a> has everything you&rsquo;ll need, plus family discounts like 25% off OAKI orders over $29.99. Come ready to get muddy.</p>

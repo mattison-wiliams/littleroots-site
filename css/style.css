@@ -4302,3 +4302,12 @@ summary.gear-start-callout-title::after {
     object-position: 80% center;
   }
 }
+
+/* Enroll page: the "Enroll now" button is a small form that opens Stripe checkout (December 2026) */
+.enroll-checkout-form {
+  margin: 0;
+}
+/* Welcome page after paying: plain banner, a little tighter above the next step */
+.enrolled-hero {
+  padding-bottom: 32px;
+}
