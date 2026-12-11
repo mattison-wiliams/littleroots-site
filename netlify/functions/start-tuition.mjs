@@ -120,7 +120,7 @@ function checkoutSettings(now, origin, isAutopay) {
     message += ` After that, tuition is $99 a month, charged automatically on the 1st, starting ${firstBill}.`;
     // The owner asked for this line (December 11, 2026) because Stripe labels the
     // wait until the 1st a "trial", even though the family pays today.
-    message += ` If you see the word “trial” on this page, don’t worry. Stripe uses that word for the days before your tuition starts on the 1st.`;
+    message += ` If you see the word “trial” on this page, don’t worry. Stripe uses that word for the days before your autopay starts on the 1st.`;
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill}, so the rest of ${thisMonth} is free for them.`;
   } else {
     message = `Nothing is charged today. Your $99 monthly tuition charges automatically on the 1st, starting ${firstBill}.`;
