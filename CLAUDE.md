@@ -88,6 +88,13 @@ Simple static HTML/CSS site hosted on Netlify. Netlify publishes whatever is on 
 - `robots.txt` tells search engines to skip `/book-trial`, `/trial-paid`, `/start-tuition`, and `/autopay`, and the trial links have `rel="nofollow"`, so crawlers don't open checkout pages.
 - Checked December 11, 2026: a live, unpaid trial checkout page built from the function's exact settings (labeled "check by Claude, not a family", expires unpaid after 24 hours). Stripe accepted it, with the "Book" button and the dropdown. Nobody paid, so the page after paying was only tested on a local copy.
 
+## Spots and holding a spot (December 11, 2026)
+
+- The site says class is up to 15 families (FAQ "What if spots are full?", the homepage tuition box, and the Enroll page fact box). On December 11, 2026 the owner was thinking about raising it to 16 but had not decided. Do not change the number until she does.
+- A paused family does not hold a spot. Their spot is open to other families until they pay again (owner, December 11, 2026).
+- Under consideration, not decided and not on the site: any family (one starting in a later month, or a paused family coming back) could hold a spot by paying their first month ahead. Suggested to the owner: it counts as their first month (no separate registration fee), nonrefundable, and up to two months ahead. Done case by case by email for now: a $99 one-time Stripe payment link that goes to the enrollment form after paying, then the `/autopay` link sometime in their first month so automatic billing starts the next 1st. A "start in a later month" choice on the Enroll button could come later if this gets common.
+- When the class fills, the site's "A few spots open right now" lines (homepage and Enroll page) stop being true, and trial booking and "Enroll now" keep taking payments. A "we're full" version was suggested (no waitlist, point families to the email list) and not made yet.
+
 ## Weather and safety wording (December 8, 2026)
 
 - Cancel and change-of-plans rules: lightning or thunder (cancel, or head out early if it starts in class), hail, AQI 101 or higher, heat index 100°F or higher (cancel or shorten), wind chill 20°F or colder (cancel or shorten), steady wind 25 mph or more for an hour or longer during class (cancel), gusts forecast 35 mph or higher (cancel or change plans), heavy snow or ice, Everett Public Schools closed "for weather" (not "for snow or ice", so holiday closures don't confuse people). Notice by 7 AM at the latest. Makeups are free "whenever we can", not guaranteed. The owner does not want a rule to always skip the nature walk, she decides by what the forest is doing.
