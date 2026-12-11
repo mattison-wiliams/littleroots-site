@@ -1130,18 +1130,6 @@ img {
   line-height: 1.65;
 }
 
-.tl-photo {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  margin-top: 14px;
-  border-radius: 12px;
-}
-
-.tl-photo--wide {
-  max-width: 480px;
-}
 
 /* ===== FAQ Accordion ===== */
 .faq-list {
@@ -4320,5 +4308,28 @@ summary.gear-start-callout-title::after {
   }
   .price-and-quote .testimonial-quote {
     font-size: 1.1rem;
+  }
+}
+
+/* ===== Homepage: less scrolling ===== */
+/* the themes question is the last thing in the tuition section */
+.pricing-section .register-themes {
+  margin-bottom: 0;
+}
+/* "What a Morning Looks Like" follows "Meet your teachers" on the same
+   green, so it doesn't need a second full gap above it */
+#morning {
+  padding-top: 8px;
+}
+/* on computers the morning reads in two columns instead of one long one */
+@media (min-width: 900px) {
+  #morning .timeline {
+    display: block;
+    max-width: 1000px;
+    column-count: 2;
+    column-gap: 48px;
+  }
+  #morning .tl-item {
+    break-inside: avoid;
   }
 }
