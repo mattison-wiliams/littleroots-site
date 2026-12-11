@@ -34,9 +34,10 @@ const PRICES = {
   monthly: "price_1TP8o0HbwRtHJfxFiqe0u0G4", // Little Roots Monthly Enrollment, $99 a month
   sibling: "price_1UlPTwHbwRtHJfxF0JFotOl5", // Sibling Monthly Tuition, $49 a month. Leave empty to hide the sibling option at checkout.
   restOfMonth: {
-    1: "price_1UaJ0PHbwRtHJfxFIM5GA1V5", // $24, one class left
-    2: "price_1UhcGkHbwRtHJfxFmxgt2wl5", // $48, two classes left
-    3: "price_1UYaDsHbwRtHJfxFdUWLZgjn", // $74, three or more classes left
+    // First Month of Tuition (shown at checkout as "Then $99 a month, charged automatically on the 1st.")
+    1: "price_1UlXxOHbwRtHJfxFMe2odIuN", // $24, one class left
+    2: "price_1UlXxgHbwRtHJfxFEHCDONZl", // $48, two classes left
+    3: "price_1UlXyHHbwRtHJfxFVd4p23Da", // $74, three or more classes left
   },
 };
 const REST_OF_MONTH_DOLLARS = { 1: 24, 2: 48, 3: 74 };
