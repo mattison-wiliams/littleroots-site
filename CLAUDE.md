@@ -137,6 +137,15 @@ Exception the owner chose to keep: "That's where my love of early childhood firs
 - Current (winter 2026 to 2027, written by the owner on December 11, 2026): "This winter we're learning how forest animals get ready for the cold, from gathering food to tucking into their dens, and stomping through every puddle we find." Use her wording as written. Do not swap it without her.
 - Earlier lines, for reference: fall 2026 was "This fall we're watching the forest change, from the first yellow leaves to the mushrooms that come up after the rain." On November 19 the owner tried a late fall version ("This time of year we're bundled up and stomping through puddles...") but held off. The puddles part went into the winter line.
 
+## Fonts (December 11, 2026)
+
+- The owner chose Gloock for headings and Lora for everything else, from her own mockup ("Gloock + Lora"). Gloock replaced the handwritten Caveat everywhere it was used: headings, FAQ questions, form section titles, the footer "See you in the forest.", and the homepage "$99 a month". Lora was already the body font and the header name.
+- Gloock comes in one weight, so headings stay at `font-weight: 400`. Setting 600 or 700 makes browsers fake a bold that looks smudgy.
+- Gloock runs about 35 to 40% larger than Caveat at the same size, so every heading size was cut by about a quarter (for example h1 3.2rem to 2.4rem, h2 2.4rem to 1.8rem, h3 1.6rem to 1.2rem). Size new headings to match these, not the old Caveat sizes.
+- The Gear Guide used to set its section titles and product names in the phone's built-in sans font. Those are now Gloock (section titles) and Lora bold (product names), so the site uses only Gloock and Lora. Do not add a third font.
+- The fonts load from Google Fonts in each page's `<head>` (`family=Gloock&family=Lora:...`). A new page needs the same link.
+- The older handoff notes (`HOMEPAGE_REDESIGN.md`, `ABOUT_REDESIGN.md`, `GEAR_REDESIGN.md`) still show Caveat in their code samples. They are out of date on fonts.
+
 ## Photos
 
 - Always strip hidden photo data (location, date, phone model) before adding a photo to the site.

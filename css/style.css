@@ -32,14 +32,15 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Caveat', cursive;
+  font-family: 'Gloock', Georgia, serif;
+  font-weight: 400; /* Gloock comes in one weight, so no faked bold */
   color: var(--forest-green);
   line-height: 1.2;
 }
 
-h1 { font-size: 3.2rem; }
-h2 { font-size: 2.4rem; }
-h3 { font-size: 1.6rem; }
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.2rem; }
 
 a {
   color: var(--forest-green);
@@ -281,7 +282,7 @@ img {
 }
 
 .hero h1 {
-  font-size: 3.5rem;
+  font-size: 2.6rem;
   margin-bottom: 16px;
   color: var(--forest-green);
 }
@@ -393,7 +394,7 @@ img {
   }
 
   .hero--photo h1 {
-    font-size: 2.8rem;
+    font-size: 2.1rem;
     margin-bottom: 8px;
   }
 
@@ -511,9 +512,9 @@ img {
 }
 
 .gear-partner-name {
-  font-family: 'Caveat', cursive;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
   color: var(--forest-green);
   display: block;
   margin-bottom: 6px;
@@ -570,7 +571,7 @@ img {
 }
 
 .gear-section-label h2 {
-  font-size: 2.2rem;
+  font-size: 1.65rem;
   margin: 0;
   white-space: nowrap;
 }
@@ -623,9 +624,9 @@ img {
 }
 
 .gear-start-callout-title {
-  font-family: 'Caveat', cursive;
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
   color: var(--forest-green);
   margin-bottom: 12px;
 }
@@ -825,9 +826,9 @@ img {
 }
 
 .weather-layers .weather-layer-name {
-  font-family: 'Caveat', cursive;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
   color: var(--forest-green);
   line-height: 1.2;
   margin-bottom: 4px;
@@ -945,9 +946,9 @@ img {
 }
 
 .gear-checklist-label {
-  font-family: 'Caveat', cursive;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 400;
   color: var(--forest-green);
   margin: 0 0 8px;
 }
@@ -1037,8 +1038,8 @@ img {
 }
 
 .pullquote {
-  font-family: 'Caveat', cursive;
-  font-size: 1.45rem;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.15rem;
   color: var(--forest-green);
   border-left: 3px solid var(--sage);
   padding: 8px 0 8px 20px;
@@ -1167,8 +1168,8 @@ img {
 }
 
 .about-signoff-em {
-  font-family: 'Caveat', cursive;
-  font-size: 1.6rem;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.2rem;
   color: var(--forest-green);
   display: block;
   margin-bottom: 14px;
@@ -1237,7 +1238,7 @@ img {
 }
 
 .tl-body h3 {
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   margin-bottom: 4px;
 }
 
@@ -1286,7 +1287,7 @@ img {
 }
 
 .faq-group-title {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   color: var(--forest-green);
   margin-bottom: 8px;
 }
@@ -1296,13 +1297,13 @@ img {
   align-items: center;
   justify-content: space-between;
   padding: 20px 4px;
-  font-family: 'Caveat', cursive;
-  font-size: 1.6rem;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.2rem;
   color: var(--forest-green);
   cursor: pointer;
   list-style: none;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .faq-question::-webkit-details-marker {
@@ -1468,7 +1469,7 @@ img {
 }
 
 .about-teacher h3 {
-  font-size: 1.9rem;
+  font-size: 1.45rem;
   margin-bottom: 2px;
 }
 
@@ -1619,7 +1620,7 @@ img {
 }
 
 .about-belief h3 {
-  font-size: 2rem;
+  font-size: 1.5rem;
   margin-bottom: 10px;
   line-height: 1.15;
 }
@@ -1654,7 +1655,7 @@ img {
 
 .theme-schedule h2,
 .theme-schedule h3 {
-  font-size: 1.6rem;
+  font-size: 1.2rem;
   margin-bottom: 8px;
 }
 
@@ -1722,8 +1723,8 @@ img {
 }
 
 .summer-dates {
-  font-family: 'Caveat', cursive;
-  font-size: 1.5rem;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.15rem;
   color: var(--forest-green);
   margin-bottom: 4px;
 }
@@ -1806,9 +1807,9 @@ img {
 }
 
 .price-amount {
-  font-family: 'Caveat', cursive;
-  font-size: 2.2rem;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 400;
   color: var(--forest-green);
   line-height: 1;
 }
@@ -1883,7 +1884,7 @@ img {
 }
 
 .crown-callout-content .section-title {
-  font-size: 2rem;
+  font-size: 1.5rem;
   margin-bottom: 20px;
 }
 
@@ -1941,7 +1942,7 @@ img {
 }
 
 .crown-photo-section .section-title {
-  font-size: 2.2rem;
+  font-size: 1.65rem;
   text-align: center;
 }
 
@@ -1993,8 +1994,8 @@ img {
 }
 
 .footer-tagline {
-  font-family: 'Caveat', cursive;
-  font-size: 1.8rem;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.35rem;
   margin-bottom: 12px;
 }
 
@@ -2080,8 +2081,8 @@ img {
 }
 
 .signup-status.is-success {
-  font-family: 'Caveat', cursive;
-  font-size: 1.9rem;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.45rem;
   line-height: 1.3;
 }
 
@@ -2152,15 +2153,15 @@ img {
 
 /* ===== Mobile ===== */
 @media (max-width: 768px) {
-  h1 { font-size: 2.4rem; }
-  h2 { font-size: 2rem; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
 
   .hero {
     padding: 56px 0 48px;
   }
 
   .hero h1 {
-    font-size: 2.6rem;
+    font-size: 1.95rem;
   }
 
   .hero .subtitle {
@@ -2190,7 +2191,7 @@ img {
   }
 
   .hero--photo h1 {
-    font-size: 2.1rem;
+    font-size: 1.65rem;
     margin-bottom: 10px;
   }
 
@@ -2227,7 +2228,7 @@ img {
     padding: 20px;
   }
 
-  /* Wordmark: Lora is wider than the old Caveat, so the single-line
+  /* Wordmark: Lora is wider than the handwritten font it replaced, so the single-line
      desktop wordmark no longer fits on narrow screens. Stack it into a
      clean two-line lockup — icon floated left, "School" dropping to its
      own line — instead of the broken two-column wrap. */
@@ -2292,7 +2293,7 @@ img {
   }
 
   .about-belief h3 {
-    font-size: 1.7rem;
+    font-size: 1.3rem;
   }
 
   .section {
@@ -2302,19 +2303,16 @@ img {
 
 /* ===== Recommended Page ===== */
 /* Scoped to .page-recommended so it only affects the gear page.
-   Section/subcategory headings use a clean sans-serif so the long product
-   guide is easier to scan, while the hero h1 stays in Caveat. */
-.page-recommended .section-title,
-.page-recommended .subcategory-title,
+   Section headings use Gloock like the rest of the site, and product
+   names use Lora so the long product guide is easy to scan. */
 .page-recommended .product-block h3,
 .page-recommended .product-block h4 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 700;
 }
 
 .page-recommended .section-title {
-  font-size: 1.85rem;
+  font-size: 1.7rem;
 }
 
 .page-recommended .subcategory-title {
@@ -2330,7 +2328,7 @@ img {
 
 @media (max-width: 768px) {
   .page-recommended .section-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 
   .page-recommended .subcategory-title {
@@ -2422,7 +2420,7 @@ img {
 .gear-note h3 {
   padding: 20px 4px;
   margin: 0;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.3;
 }
 
@@ -2434,7 +2432,7 @@ img {
 .product-block h4 {
   margin-bottom: 2px;
   line-height: 1.3;
-  font-size: 1.6rem;
+  font-size: 1.2rem;
 }
 
 .product-block h3 + h3,
@@ -2471,8 +2469,8 @@ img {
 .gear-product h2,
 .gear-product h3,
 .gear-product h4 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 600;
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 700;
   font-size: 1rem;
   line-height: 1.4;
   margin-bottom: 6px;
@@ -2523,9 +2521,9 @@ img {
 }
 
 .tip-label {
-  font-family: 'Caveat', cursive;
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 400;
   color: var(--forest-green);
   margin-right: 6px;
 }
@@ -2579,7 +2577,7 @@ img {
 }
 
 .register-steps h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--forest-green);
   margin: 4px 0 6px;
 }
@@ -2633,7 +2631,7 @@ img {
 }
 
 .payment-option h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   margin-bottom: 8px;
 }
 
@@ -2709,7 +2707,7 @@ img {
   }
 
   .hero h1 {
-    font-size: 2.2rem;
+    font-size: 1.7rem;
   }
 
   .btn {
@@ -2737,7 +2735,7 @@ img {
 }
 
 .home-teacher-text h2 {
-  font-size: 2rem;
+  font-size: 1.5rem;
   margin-bottom: 12px;
 }
 
@@ -2917,7 +2915,7 @@ img {
 .pay-december h3 {
   margin: 0 0 10px;
   color: var(--forest-green);
-  font-size: 1.6rem;
+  font-size: 1.2rem;
 }
 
 .pay-december p {
@@ -2968,10 +2966,10 @@ img {
 
 /* Gear page closing boots banner heading matches the other pages */
 .page-recommended .crown-photo-section .section-title {
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-weight: 400;
   letter-spacing: normal;
-  font-size: 2.2rem;
+  font-size: 1.65rem;
 }
 
 /* ===== Stations page ===== */
@@ -3279,7 +3277,7 @@ summary.gear-start-callout-title::after {
 }
 
 .tutor-rate-card h3 {
-  font-size: 1.9rem;
+  font-size: 1.45rem;
   margin-bottom: 4px;
 }
 
@@ -3341,7 +3339,7 @@ summary.gear-start-callout-title::after {
 }
 
 .tutor-callout h3 {
-  font-size: 1.75rem;
+  font-size: 1.3rem;
   margin-bottom: 6px;
 }
 
@@ -3380,7 +3378,7 @@ summary.gear-start-callout-title::after {
 }
 
 .tutor-start h2 {
-  font-size: 2.2rem;
+  font-size: 1.65rem;
   margin-bottom: 12px;
 }
 
@@ -3476,7 +3474,7 @@ summary.gear-start-callout-title::after {
 }
 
 .tutor-more .faq-answer h3 {
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   margin: 18px 0 6px;
 }
 
@@ -3545,7 +3543,7 @@ summary.gear-start-callout-title::after {
 
 /* tutoring: small headings and week cards inside "What tutoring looks like" */
 .tutor-subhead {
-  font-size: 1.7rem;
+  font-size: 1.3rem;
   margin: 40px 0 10px;
 }
 
@@ -3723,13 +3721,13 @@ summary.gear-start-callout-title::after {
     padding: 28px 20px;
   }
   }
-/* Enroll page: small Caveat headings were hard to read, so they're a little bigger */
+/* Enroll page: small headings sized to read clearly */
 .register-steps h3 {
-  font-size: 1.45rem;
+  font-size: 1.15rem;
   margin: 0 0 4px;
 }
 .payment-option h3 {
-  font-size: 1.55rem;
+  font-size: 1.15rem;
 }
 /* Enroll page: the "Enroll now" button is a small form that opens Stripe checkout (December 2026) */
 .enroll-checkout-form {
@@ -3749,9 +3747,9 @@ summary.gear-start-callout-title::after {
   min-width: 0;
 }
 .lr-form legend {
-  font-family: 'Caveat', cursive;
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
   color: var(--forest-green);
   padding: 0;
   margin-bottom: 10px;
@@ -3875,7 +3873,7 @@ summary.gear-start-callout-title::after {
   margin-bottom: 8px;
 }
 .waiver-text h2 {
-  font-size: 1.8rem;
+  font-size: 1.35rem;
   color: var(--forest-green);
   margin: 28px 0 8px;
 }
@@ -3980,7 +3978,7 @@ summary.gear-start-callout-title::after {
   flex: 1;
 }
 .enroll-card h2 {
-  font-size: 2.1rem;
+  font-size: 1.6rem;
   margin-bottom: 2px;
 }
 .enroll-card p {
@@ -4084,7 +4082,7 @@ summary.gear-start-callout-title::after {
     padding-top: 28px;
   }
   .enroll-top h1 {
-    font-size: 2.6rem;
+    font-size: 1.95rem;
   }
   .enroll-top-lead {
     font-size: 1rem;
@@ -4127,7 +4125,7 @@ summary.gear-start-callout-title::after {
     padding: 22px 20px 26px;
   }
   .enroll-card h2 {
-    font-size: 1.9rem;
+    font-size: 1.45rem;
   }
   .enroll-card .btn {
     align-self: stretch;
@@ -4149,7 +4147,7 @@ summary.gear-start-callout-title::after {
   align-items: center;
 }
 .page-head h1 {
-  font-size: 4rem;
+  font-size: 3rem;
   margin-bottom: 12px;
 }
 .page-head .subtitle,
@@ -4194,7 +4192,7 @@ summary.gear-start-callout-title::after {
     gap: 40px;
   }
   .page-head h1 {
-    font-size: 3.2rem;
+    font-size: 2.4rem;
   }
 }
 /* Tutoring: the credentials list is now the first thing under the jump bar */
@@ -4214,7 +4212,7 @@ summary.gear-start-callout-title::after {
     text-align: center;
   }
   .page-head h1 {
-    font-size: 3.2rem;
+    font-size: 2.4rem;
   }
   .page-head .subtitle,
   .page-head .tutor-intro-text {
@@ -4227,7 +4225,7 @@ summary.gear-start-callout-title::after {
     padding: 24px 0 28px;
   }
   .page-head h1 {
-    font-size: 2.6rem;
+    font-size: 1.95rem;
     margin-bottom: 8px;
   }
   .page-head .subtitle,
