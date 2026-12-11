@@ -9,6 +9,10 @@
 // $99 charge is on the 1st. A sibling can be added at checkout for $49 a month,
 // starting on the 1st (their first partial month is free).
 //
+// A second link, /autopay, is for current families who already paid for this
+// month another way. It charges nothing today, saves their card, and starts
+// $99 a month on the next 1st. It isn't linked on the site. The owner emails it.
+//
 // It needs one setting in Netlify (Site configuration > Environment variables):
 //   STRIPE_SECRET_KEY = a Stripe restricted key with "Checkout Sessions: Write"
 //
@@ -33,17 +37,21 @@ const TIME_ZONE = "America/Los_Angeles";
 const EMAIL = "hello@littleroots.school";
 
 export default async (req) => {
-  const origin = new URL(req.url).origin;
+  const url = new URL(req.url);
+  const origin = url.origin;
+  const isAutopay = url.pathname.replace(/\/+$/, "") === "/autopay";
+  const backLink = isAutopay ? `${origin}/` : `${origin}/register.html#enroll`;
 
-  // Only the Enroll button (a form) starts a checkout. Anything else goes back to the page.
-  if (req.method !== "POST") {
-    return Response.redirect(`${origin}/register.html#enroll`, 303);
+  // New families start from the Enroll button (a form). Anything else goes back to the page.
+  // The /autopay link is clicked from an email, so it works as a plain link.
+  if (!isAutopay && req.method !== "POST") {
+    return Response.redirect(backLink, 303);
   }
 
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
     console.error("STRIPE_SECRET_KEY is not set in Netlify.");
-    return troublePage(origin);
+    return troublePage(origin, backLink);
   }
 
   try {
@@ -53,39 +61,42 @@ export default async (req) => {
         Authorization: `Bearer ${key}`,
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: toFormBody(checkoutSettings(new Date(), origin)),
+      body: toFormBody(checkoutSettings(new Date(), origin, isAutopay)),
     });
     const session = await response.json();
     if (!response.ok || !session.url) {
       console.error("Stripe said no:", response.status, JSON.stringify(session.error || session));
-      return troublePage(origin);
+      return troublePage(origin, backLink);
     }
     return Response.redirect(session.url, 303);
   } catch (error) {
     console.error("Could not reach Stripe:", error);
-    return troublePage(origin);
+    return troublePage(origin, backLink);
   }
 };
 
-export const config = { path: "/start-tuition" };
+export const config = { path: ["/start-tuition", "/autopay"] };
 
 // Everything Stripe needs to build this family's checkout page.
-function checkoutSettings(now, origin) {
+function checkoutSettings(now, origin, isAutopay) {
   const nowSeconds = Math.floor(now.getTime() / 1000);
 
   let today = pacificDate(now);
   let next = monthAfter(today);
   let firstOfNext = pacificMidnight(next.year, next.month);
 
-  // In the last two hours of a month, start them in the new month instead,
-  // so the 1st can't pass while they're still on the checkout page.
-  if (firstOfNext - nowSeconds < 2 * 3600) {
+  // Right before midnight on the last day of a month, start them in the new month
+  // instead, so the 1st can't pass while they're still on the checkout page.
+  // (For /autopay this window is only the last 40 minutes, so a family who
+  // waits until late on the 31st still starts on the 1st that's coming.)
+  const cutoff = isAutopay ? 40 * 60 : 2 * 3600;
+  if (firstOfNext - nowSeconds < cutoff) {
     today = { year: next.year, month: next.month, day: 0 };
     next = monthAfter(today);
     firstOfNext = pacificMidnight(next.year, next.month);
   }
 
-  const classesLeft = classesLeftThisMonth(today);
+  const classesLeft = isAutopay ? 0 : classesLeftThisMonth(today);
   // Stripe needs at least 48 hours to set a charge today plus billing on the 1st.
   // Within two days of the 1st, nothing is charged today. The only class that can
   // fall in that window is a month's last Wednesday (like March 31, 2027), so a
@@ -97,7 +108,10 @@ function checkoutSettings(now, origin) {
   const hasSibling = Boolean(PRICES.sibling);
 
   let message;
-  if (chargeToday) {
+  if (isAutopay) {
+    message = `Nothing is charged today. Your $99 monthly tuition will charge automatically on the 1st, starting ${firstBill}.`;
+    if (hasSibling) message += ` Have an enrolled sibling? Add them here too, at $49 a month each.`;
+  } else if (chargeToday) {
     const dollars = REST_OF_MONTH_DOLLARS[tier];
     message =
       classesLeft <= 3
@@ -117,7 +131,7 @@ function checkoutSettings(now, origin) {
     payment_method_collection: "always",
     subscription_data: {
       description: "Little Roots monthly tuition",
-      metadata: { source: "website" },
+      metadata: { source: isAutopay ? "autopay link" : "website" },
     },
     custom_fields: [
       {
@@ -127,10 +141,14 @@ function checkoutSettings(now, origin) {
       },
     ],
     custom_text: { submit: { message } },
-    metadata: { source: "website", classes_left_this_month: String(classesLeft) },
-    expires_at: nowSeconds + 3600,
-    success_url: `${origin}/enrolled.html`,
-    cancel_url: `${origin}/register.html#enroll`,
+    metadata: {
+      source: isAutopay ? "autopay link" : "website",
+      classes_left_this_month: String(classesLeft),
+    },
+    // An hour to finish, but always done at least 5 minutes before the 1st.
+    expires_at: nowSeconds + Math.min(3600, Math.max(1800, firstOfNext - nowSeconds - 300)),
+    success_url: isAutopay ? `${origin}/autopay-done.html` : `${origin}/enrolled.html`,
+    cancel_url: isAutopay ? `${origin}/` : `${origin}/register.html#enroll`,
   };
 
   if (chargeToday) {
@@ -221,7 +239,7 @@ function toFormBody(value, prefix = "", out = new URLSearchParams()) {
 }
 
 // Shown if something goes wrong, so a family is never stuck on a blank page.
-function troublePage(origin) {
+function troublePage(origin, backLink) {
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -236,8 +254,8 @@ function troublePage(origin) {
   <section class="hero">
     <div class="container">
       <h1>Sorry, something went wrong.</h1>
-      <p class="subtitle">Online enrollment isn&rsquo;t working right this minute. Please try again in a little while, or email <a href="mailto:${EMAIL}">${EMAIL}</a> and I&rsquo;ll get you set up.</p>
-      <a href="${origin}/register.html#enroll" class="btn">Back to the Enroll page</a>
+      <p class="subtitle">Online payment isn&rsquo;t working right this minute. Please try again in a little while, or email <a href="mailto:${EMAIL}">${EMAIL}</a> and I&rsquo;ll get you set up.</p>
+      <a href="${backLink}" class="btn">Go back</a>
     </div>
   </section>
   </main>
