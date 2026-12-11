@@ -100,7 +100,7 @@ Exception the owner chose to keep: "That's where my love of early childhood firs
 - Write a short, descriptive alt text for every photo.
 - Check how the photo is cropped on both phone and computer screen sizes.
 - Do not re-compress the existing banner photos to make pages faster. It was tried and made them blurry.
-- December 11, 2026: the stream photo (toddler in a yellow rain suit, `stream-yellow-rain-suit.jpg`) was tried on the homepage under Nature Walk, but the owner felt it looked a little intense there because no adult is in the frame. It now sits in a "Why We Let Kids Take Risks" section on the Approach page (`#risky-play`), with the caption "We were right beside him at the stream, just out of the photo." That section is built from the FAQ risky play answer and the handbook's "Why We Let Kids Take Risks" page, so keep them in agreement. Do not put the photo back on the homepage. The site has no written rules for stream play, so do not invent any.
+- December 11, 2026: a stream photo of a toddler in a yellow rain suit was tried on the homepage under Nature Walk, but the owner felt it looked a little intense because no adult was in the frame (his mom was right behind him). She sent a better one with an adult visible (`stream-with-grown-ups.jpg`). It sits in a "Why We Let Kids Take Risks" section on the Approach page (`#risky-play`), with the caption "Exploring the stream, with grown-ups close by." That section is built from the FAQ risky play answer and the handbook's "Why We Let Kids Take Risks" page, so keep them in agreement. Keep stream photos off the homepage unless she asks. The site has no written rules for stream play, so do not invent any.
 
 ## Dates that go stale
 
