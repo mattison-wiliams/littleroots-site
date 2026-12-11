@@ -1,21 +1,37 @@
-/* Enrollment form (enrolled.html) and waiver form (waiver.html).
-   Netlify collects the answers (forms named "enrollment" and "waiver").
+/* Enrollment form (enrolled.html), trial form (trial-booked.html), and waiver form (waiver.html).
+   Netlify collects the answers (forms named "enrollment", "trial", and "waiver").
    This file only saves families some typing: it remembers the email and child's
-   name from the enrollment form and fills them in on the waiver, and it adds the
-   date and time to each signed waiver. Both forms still work without it. */
+   name from the enrollment or trial form and fills them in on the waiver, shows the
+   Wednesday a trial family picked when they paid, and adds the date and time to each
+   signed waiver. All three forms still work without it. */
 (function () {
   var KEY = 'littleroots-enrollment';
 
-  var enrollment = document.getElementById('enrollment-form');
-  if (enrollment) {
-    enrollment.addEventListener('submit', function () {
+  // Remember the email and child's name for the waiver page.
+  ['enrollment-form', 'trial-form'].forEach(function (id) {
+    var form = document.getElementById(id);
+    if (!form) return;
+    form.addEventListener('submit', function () {
       try {
         sessionStorage.setItem(KEY, JSON.stringify({
-          email: enrollment.elements.email.value,
-          child: enrollment.elements.child_name.value
+          email: form.elements.email.value,
+          child: form.elements.child_name.value
         }));
       } catch (e) { /* private browsing can block this, and that's fine */ }
     });
+  });
+
+  // Trial page: show the Wednesday they picked at checkout, and send it with the form.
+  var trialDate = document.getElementById('trial-date');
+  if (trialDate) {
+    var match = /[?&]date=(\d{4})-(\d{2})-(\d{2})(?:&|$)/.exec(window.location.search);
+    if (match) {
+      var day = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+      var label = day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      trialDate.value = label;
+      document.getElementById('trial-date-text').textContent = label;
+      document.getElementById('trial-date-line').hidden = false;
+    }
   }
 
   var waiver = document.getElementById('waiver-form');

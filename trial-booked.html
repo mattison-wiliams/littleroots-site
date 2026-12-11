@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trial Class Booked | Little Roots Forest School</title>
+  <meta name="description" content="Your Little Roots Forest School trial class is booked. Two last steps: tell us about your child and sign the waiver.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="/" class="logo"><img src="images/logo.png" alt="Little Roots Forest School logo" class="logo-img">Little Roots <span>School</span></a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="approach.html">Our Approach</a></li>
+          <li><a href="stations.html">Stations</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="/recommended/">Gear Guide</a></li>
+          <li><a href="/tutoring.html">Tutoring</a></li>
+          <li><a href="register.html" class="nav-enroll">Enroll</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+  <section class="hero enrolled-hero">
+    <div class="container">
+      <h1>You&rsquo;re booked!</h1>
+      <p class="subtitle">Your trial class is paid for. Class is 9:30 to 11 AM at McCollum Park in Everett.</p>
+      <p class="subtitle" id="trial-date-line" hidden>See you on <strong id="trial-date-text"></strong>!</p>
+    </div>
+  </section>
+
+  <section class="section register-section-tight">
+    <div class="container register-content">
+
+      <div class="register-card register-card--enroll">
+      <h2 class="register-steps-title">Two Last Steps</h2>
+      <p class="register-steps-intro">Tell me about your child here, then sign the waiver on the next page. It takes about 5 minutes.</p>
+
+      <form class="lr-form" id="trial-form" name="trial" method="POST" action="/waiver.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="trial">
+        <input type="hidden" name="trial_date" id="trial-date" value="">
+        <p hidden><label>Leave this empty if you are a person <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="form-note">Everything is required unless it says optional.</p>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="form-field">
+            <label for="parent-name">Your full name</label>
+            <input type="text" id="parent-name" name="parent_name" autocomplete="name" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="parent-email">Email</label>
+              <input type="email" id="parent-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="parent-phone">Phone</label>
+              <input type="tel" id="parent-phone" name="phone" autocomplete="tel" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your child</legend>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="child-name">Child&rsquo;s full name</label>
+              <input type="text" id="child-name" name="child_name" required>
+            </div>
+            <div class="form-field">
+              <label for="child-birthday">Date of birth</label>
+              <input type="date" id="child-birthday" name="child_birthday" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="child-health">Allergies, medical conditions, or anything else I should know</label>
+            <p class="form-hint" id="child-health-hint">Write &ldquo;None&rdquo; if there&rsquo;s nothing. For a severe allergy, tell me what medicine you&rsquo;ll bring, like an EpiPen.</p>
+            <textarea id="child-health" name="child_health" rows="3" aria-describedby="child-health-hint" required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="sibling-info">Bringing a sibling too? <span class="form-optional">(optional)</span></label>
+            <p class="form-hint" id="sibling-info-hint">Their name, age, and any allergies or medical conditions.</p>
+            <textarea id="sibling-info" name="siblings" rows="3" aria-describedby="sibling-info-hint"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-rust">Next: sign the waiver</button>
+        <p class="step-small">Trouble with the form? Email <a href="mailto:hello@littleroots.school">hello@littleroots.school</a> and I&rsquo;ll help you finish.</p>
+      </form>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-tagline">See you in the forest.</p>
+      <p class="footer-details">Wednesdays &middot; 9:30&ndash;11:00 AM &middot; McCollum Park, Everett, WA</p>
+      <div class="footer-signup">
+        <p id="signup-heading">Want news about openings and new classes?</p>
+        <form class="signup-form" name="email-list" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="signup-heading">
+          <input type="hidden" name="form-name" value="email-list">
+          <p hidden><label>Leave this empty if you are a person <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="signup-field">
+            <label for="signup-name">Name</label>
+            <input type="text" id="signup-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="signup-field">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-rust">Join our email list</button>
+        </form>
+        <p class="signup-status" role="status"></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/approach.html">Our Approach</a>
+        <a href="/stations.html">Stations</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/recommended/">Gear Guide</a>
+        <a href="/cold-weather">Cold Weather</a>
+        <a href="/tutoring.html">Tutoring</a>
+        <a href="/register.html">Enroll</a>
+        <a href="/accessibility.html">Accessibility</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/littleroots.school?igsh=dWMxcGVlbmdjeDEy&amp;utm_source=qr" target="_blank" rel="noopener">Instagram <span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://www.facebook.com/share/18MWNXAKoz/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook <span class="sr-only">(opens in new tab)</span></a>
+        <a href="mailto:hello@littleroots.school">hello@littleroots.school</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Little Roots Forest School</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
+
+  <script src="/js/signup.js" defer></script>
+  <script src="/js/enroll-forms.js" defer></script>
+</body>
+</html>

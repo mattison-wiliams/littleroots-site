@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+# These start a Stripe checkout or are steps after paying, so search engines should skip them.
+Disallow: /book-trial
+Disallow: /trial-paid
+Disallow: /start-tuition
+Disallow: /autopay
 
 Sitemap: https://www.littleroots.school/sitemap.xml

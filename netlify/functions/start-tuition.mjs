@@ -17,6 +17,12 @@
 // month another way. It charges nothing today, saves their card, and starts
 // $99 a month on the next 1st. It isn't linked on the site. The owner emails it.
 //
+// A third link, /book-trial, is the "Book a trial class" button. It makes a $15
+// checkout page where the family picks their Wednesday (only Wednesdays they can
+// still book: by 3 PM the Tuesday before). After paying, Stripe sends them to
+// /trial-paid, which looks up the Wednesday they picked and shows it on
+// trial-booked.html, where they fill out a short form and then sign the waiver.
+//
 // It needs one setting in Netlify (Site configuration > Environment variables):
 //   STRIPE_SECRET_KEY = a Stripe restricted key with "Checkout Sessions: Write",
 //                       "Subscriptions: Write" and "PaymentIntents: Read"
@@ -42,6 +48,11 @@ const PRICES = {
 };
 const REST_OF_MONTH_DOLLARS = { 1: 24, 2: 48, 3: 74 };
 
+// The $15 trial class (the same price as the trial payment link used with the old Jotform booking form).
+const TRIAL_PRICE = "price_1TuzgDHbwRtHJfxFf5cEnnqG"; // Trial Class, $15, one per family
+const TRIAL_CUTOFF_HOUR = 15; // Book by 3 PM the Tuesday before, so the meeting spot email goes out in time.
+const TRIAL_CHOICES = 4; // How many Wednesdays to offer.
+
 const TIME_ZONE = "America/Los_Angeles";
 const EMAIL = "hello@littleroots.school";
 const FIRST_MONTH = "first-month"; // Marks checkouts that need monthly tuition set up after paying.
@@ -52,12 +63,14 @@ export default async (req) => {
   const origin = url.origin;
   const path = url.pathname.replace(/\/+$/, "");
   if (path === "/stripe-webhook") return handleStripeEvent(req);
+  if (path === "/trial-paid") return showTrialDate(url);
+  const isTrial = path === "/book-trial";
   const isAutopay = path === "/autopay";
-  const backLink = isAutopay ? `${origin}/` : `${origin}/register.html#enroll`;
+  const backLink = isAutopay ? `${origin}/` : isTrial ? `${origin}/register.html#trial` : `${origin}/register.html#enroll`;
 
   // New families start from the Enroll button (a form). Anything else goes back to the page.
-  // The /autopay link is clicked from an email, so it works as a plain link.
-  if (!isAutopay && req.method !== "POST") {
+  // The /autopay link is clicked from an email and the trial buttons are plain links, so they work as links.
+  if (!isAutopay && !isTrial && req.method !== "POST") {
     return Response.redirect(backLink, 303);
   }
 
@@ -74,7 +87,7 @@ export default async (req) => {
         Authorization: `Bearer ${key}`,
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: toFormBody(checkoutSettings(new Date(), origin, isAutopay)),
+      body: toFormBody(isTrial ? trialSettings(new Date(), origin) : checkoutSettings(new Date(), origin, isAutopay)),
     });
     const session = await response.json();
     if (!response.ok || !session.url) {
@@ -88,7 +101,7 @@ export default async (req) => {
   }
 };
 
-export const config = { path: ["/start-tuition", "/autopay", "/stripe-webhook"] };
+export const config = { path: ["/start-tuition", "/autopay", "/stripe-webhook", "/book-trial", "/trial-paid"] };
 
 // Everything Stripe needs to build this family's checkout page.
 function checkoutSettings(now, origin, isAutopay) {
@@ -224,6 +237,77 @@ function checkoutSettings(now, origin, isAutopay) {
   return settings;
 }
 
+// The $15 trial class checkout page. The family picks their Wednesday here.
+function trialSettings(now, origin) {
+  const nowSeconds = Math.floor(now.getTime() / 1000);
+  const options = trialWednesdays(now).map((w) => ({
+    label: w.label,
+    value: w.value,
+  }));
+
+  return {
+    mode: "payment",
+    submit_type: "book", // The button says "Book".
+    line_items: [{ price: TRIAL_PRICE, quantity: 1 }],
+    customer_creation: "always",
+    payment_intent_data: { description: "Little Roots trial class" },
+    custom_fields: [
+      {
+        key: "trialdate",
+        label: { type: "custom", custom: "Which Wednesday?" },
+        type: "dropdown",
+        dropdown: { options },
+      },
+    ],
+    custom_text: {
+      submit: {
+        message: `Class is 9:30 to 11 AM at McCollum Park in Everett. After you pay, you’ll fill out a short form about your child and sign our waiver, and I’ll email you the meeting spot before class. Questions? Email ${EMAIL}.`,
+      },
+    },
+    metadata: { kind: "trial", source: "website" },
+    expires_at: nowSeconds + 3600,
+    success_url: `${origin}/trial-paid?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/register.html#trial`,
+  };
+}
+
+// The next few class Wednesdays a family can still book (by 3 PM Pacific the Tuesday before).
+function trialWednesdays(now) {
+  const nowSeconds = Math.floor(now.getTime() / 1000);
+  const today = pacificDate(now);
+  const found = [];
+  for (let d = 0; d < 120 && found.length < TRIAL_CHOICES; d++) {
+    const date = new Date(Date.UTC(today.year, today.month - 1, today.day + d));
+    const iso = date.toISOString().slice(0, 10);
+    if (date.getUTCDay() !== 3 || NO_CLASS_DATES.includes(iso)) continue;
+    const tuesday = new Date(date.getTime() - 86400000);
+    const cutoff = pacificTime(tuesday.getUTCFullYear(), tuesday.getUTCMonth() + 1, tuesday.getUTCDate(), TRIAL_CUTOFF_HOUR);
+    if (nowSeconds >= cutoff) continue;
+    const label = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" }).format(date);
+    found.push({ label, value: iso.replace(/-/g, ""), iso });
+  }
+  return found;
+}
+
+// After a trial is paid, Stripe sends the family here. Look up the Wednesday they
+// picked and show it on the next page. If anything goes wrong, the page still works without it.
+async function showTrialDate(url) {
+  const page = `${url.origin}/trial-booked.html`;
+  const sessionId = url.searchParams.get("session_id") || "";
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key || !/^cs_(live|test)_\w+$/.test(sessionId)) return Response.redirect(page, 303);
+  try {
+    const session = await stripeApi(key, "GET", `checkout/sessions/${sessionId}`);
+    const picked = session.custom_fields?.find((field) => field.key === "trialdate")?.dropdown?.value || "";
+    if (session.metadata?.kind !== "trial" || !/^\d{8}$/.test(picked)) return Response.redirect(page, 303);
+    const date = `${picked.slice(0, 4)}-${picked.slice(4, 6)}-${picked.slice(6)}`;
+    return Response.redirect(`${page}?date=${date}`, 303);
+  } catch (error) {
+    console.error("Could not look up the trial date:", error.message);
+    return Response.redirect(page, 303);
+  }
+}
+
 // Stripe calls /stripe-webhook when a checkout finishes. For a family who just
 // paid for the rest of the month, this sets up their $99 a month (and any
 // siblings) starting on the 1st. It doesn't trust what was sent: it looks the
@@ -337,16 +421,21 @@ function monthAfter({ year, month }) {
 
 // Midnight Pacific time on the 1st of the given month, in seconds (what Stripe wants).
 function pacificMidnight(year, month) {
+  return pacificTime(year, month, 1, 0);
+}
+
+// A given hour on a given day, Pacific time, in seconds.
+function pacificTime(year, month, day, hour) {
   for (const offsetHours of [8, 7]) {
-    const guess = new Date(Date.UTC(year, month - 1, 1, offsetHours));
-    const hour = new Intl.DateTimeFormat("en-US", {
+    const guess = new Date(Date.UTC(year, month - 1, day, hour + offsetHours));
+    const shown = new Intl.DateTimeFormat("en-US", {
       timeZone: TIME_ZONE,
       hour: "numeric",
       hourCycle: "h23",
     }).format(guess);
-    if (Number(hour) === 0) return Math.floor(guess.getTime() / 1000);
+    if (Number(shown) === hour) return Math.floor(guess.getTime() / 1000);
   }
-  return Math.floor(Date.UTC(year, month - 1, 1, 8) / 1000);
+  return Math.floor(Date.UTC(year, month - 1, day, hour + 8) / 1000);
 }
 
 function monthName({ year, month }) {
