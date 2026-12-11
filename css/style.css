@@ -4311,3 +4311,151 @@ summary.gear-start-callout-title::after {
 .enrolled-hero {
   padding-bottom: 32px;
 }
+
+/* Enrollment form (after paying) and waiver form, built into the site (December 2026).
+   Netlify collects the answers. Boxes have a dark green outline so they're easy to see. */
+.lr-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 30px;
+  min-width: 0;
+}
+.lr-form legend {
+  font-family: 'Caveat', cursive;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--forest-green);
+  padding: 0;
+  margin-bottom: 10px;
+}
+.lr-form .form-note {
+  font-size: 0.95rem;
+  color: var(--sage-text);
+  margin-bottom: 20px;
+}
+.lr-form .form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.lr-form .form-row .form-field {
+  flex: 1 1 240px;
+}
+.lr-form .form-field {
+  margin-bottom: 18px;
+}
+.lr-form .form-field--half {
+  max-width: 340px;
+}
+.lr-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.lr-form .form-optional {
+  font-weight: 400;
+  color: var(--sage-text);
+}
+.lr-form .form-hint {
+  font-size: 0.92rem;
+  color: var(--sage-text);
+  margin: -2px 0 8px;
+  line-height: 1.5;
+}
+.lr-form input[type="text"],
+.lr-form input[type="email"],
+.lr-form input[type="tel"],
+.lr-form input[type="date"],
+.lr-form select,
+.lr-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--warm-brown);
+  background-color: #fff;
+  border: 2px solid var(--sage-text);
+  border-radius: 10px;
+}
+.lr-form textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.lr-form .form-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.lr-form .form-choice input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--forest-green);
+}
+.lr-form .form-choice label {
+  font-weight: 400;
+  margin: 0;
+}
+.lr-form .form-choice--agree {
+  background-color: #fff;
+  border: 2px solid var(--sage-text);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 6px 0 24px;
+}
+.lr-form .step-small {
+  margin-top: 14px;
+}
+
+/* The waiver text itself */
+.waiver-text {
+  background-color: #fff;
+  border-radius: 14px;
+  padding: 34px 32px;
+  margin-bottom: 36px;
+  line-height: 1.65;
+}
+.waiver-text .waiver-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--forest-green);
+  text-align: center;
+  margin-bottom: 4px;
+}
+.waiver-text .waiver-version {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--sage-text);
+  margin-bottom: 8px;
+}
+.waiver-text h2 {
+  font-size: 1.8rem;
+  color: var(--forest-green);
+  margin: 28px 0 8px;
+}
+.waiver-text p,
+.waiver-text ul {
+  margin-bottom: 12px;
+}
+.waiver-text ul {
+  padding-left: 1.3em;
+}
+.waiver-text li {
+  margin-bottom: 6px;
+}
+.waiver-text a {
+  color: var(--forest-green);
+}
+@media (max-width: 600px) {
+  .waiver-text {
+    padding: 26px 18px;
+  }
+  .lr-form .btn {
+    width: 100%;
+  }
+}

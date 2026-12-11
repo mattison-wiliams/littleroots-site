@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome to Little Roots | Little Roots Forest School</title>
-  <meta name="description" content="You're enrolled in Little Roots Forest School. One last step: fill out the enrollment form.">
+  <meta name="description" content="You're enrolled in Little Roots Forest School. Two last steps: tell us about your family and sign the waiver.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,42 +55,137 @@
     <div class="container register-content">
 
       <div class="register-card register-card--enroll">
-      <h2 class="register-steps-title">One Last Step</h2>
-      <div class="register-trial">
-        <p class="register-steps-intro">Please fill out the enrollment form so I know about your child, like allergies and who will bring them to class.</p>
-        <a href="https://form.jotform.com/260988436810062" class="btn btn-rust" target="_blank" rel="noopener noreferrer">Fill out the enrollment form<span class="sr-only"> (opens in new tab)</span></a>
-        <p class="step-small">Already filled it out? Then you&rsquo;re all set.</p>
+      <h2 class="register-steps-title">Two Last Steps</h2>
+      <p class="register-steps-intro">Tell me about your family here, then sign the waiver on the next page. It takes about 5 minutes.</p>
+
+      <form class="lr-form" id="enrollment-form" name="enrollment" method="POST" action="/waiver.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="enrollment">
+        <p hidden><label>Leave this empty if you are a person <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="form-note">Everything is required unless it says optional.</p>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="form-field">
+            <label for="parent-name">Your full name</label>
+            <input type="text" id="parent-name" name="parent_name" autocomplete="name" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="parent-email">Email</label>
+              <input type="email" id="parent-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="parent-phone">Phone</label>
+              <input type="tel" id="parent-phone" name="phone" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="parent2-name">Second parent or caregiver&rsquo;s name <span class="form-optional">(optional)</span></label>
+              <input type="text" id="parent2-name" name="second_parent_name">
+            </div>
+            <div class="form-field">
+              <label for="parent2-phone">Their phone <span class="form-optional">(optional)</span></label>
+              <input type="tel" id="parent2-phone" name="second_parent_phone">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your child</legend>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="child-name">Child&rsquo;s full name</label>
+              <input type="text" id="child-name" name="child_name" required>
+            </div>
+            <div class="form-field">
+              <label for="child-birthday">Date of birth</label>
+              <input type="date" id="child-birthday" name="child_birthday" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="child-health">Allergies, medical conditions, or special needs</label>
+            <p class="form-hint" id="child-health-hint">Write &ldquo;None&rdquo; if there aren&rsquo;t any. For a severe allergy, tell me what medicine you&rsquo;ll bring, like an EpiPen.</p>
+            <textarea id="child-health" name="child_health" rows="3" aria-describedby="child-health-hint" required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="child-support">Anything else that would help me support your child? <span class="form-optional">(optional)</span></label>
+            <textarea id="child-support" name="child_support" rows="3"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="sibling-info">Enrolling a sibling too? <span class="form-optional">(optional)</span></label>
+            <p class="form-hint" id="sibling-info-hint">Their full name, date of birth, and any allergies, medical conditions, or special needs.</p>
+            <textarea id="sibling-info" name="enrolled_siblings" rows="3" aria-describedby="sibling-info-hint"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="tagalongs">Anyone else tagging along, like a baby in a carrier or an older sibling? <span class="form-optional">(optional)</span></label>
+            <p class="form-hint" id="tagalongs-hint">Their names and ages.</p>
+            <input type="text" id="tagalongs" name="tagging_along" aria-describedby="tagalongs-hint">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Emergency contact</legend>
+          <p class="form-hint">Someone who won&rsquo;t be at class with you.</p>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="emergency-name">Name</label>
+              <input type="text" id="emergency-name" name="emergency_name" required>
+            </div>
+            <div class="form-field">
+              <label for="emergency-relationship">Relationship to your child</label>
+              <input type="text" id="emergency-relationship" name="emergency_relationship" required>
+            </div>
+          </div>
+          <div class="form-field form-field--half">
+            <label for="emergency-phone">Phone</label>
+            <input type="tel" id="emergency-phone" name="emergency_phone" required>
+          </div>
+          <div class="form-field">
+            <label for="other-adults">Other adults who might bring your child to class <span class="form-optional">(optional)</span></label>
+            <p class="form-hint" id="other-adults-hint">Their names, so I know who to expect.</p>
+            <input type="text" id="other-adults" name="other_adults" aria-describedby="other-adults-hint">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Photos</legend>
+          <div class="form-choice">
+            <input type="radio" id="photos-yes" name="photos" value="Yes, photos are okay" required>
+            <label for="photos-yes">Yes, photos are okay. I understand photos shared publicly will never show my child&rsquo;s face.</label>
+          </div>
+          <div class="form-choice">
+            <input type="radio" id="photos-no" name="photos" value="No photos, please">
+            <label for="photos-no">No photos, please.</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>How did you find us?</legend>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="heard-about">How did you hear about Little Roots? <span class="form-optional">(optional)</span></label>
+              <select id="heard-about" name="heard_about">
+                <option value="">Choose one</option>
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>A friend or family member</option>
+                <option>A local community board or group</option>
+                <option>Somewhere else</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="referred-by">Did a Little Roots family refer you? <span class="form-optional">(optional)</span></label>
+              <p class="form-hint" id="referred-by-hint">Tell me who, so they get $25 off their next month.</p>
+              <input type="text" id="referred-by" name="referred_by" aria-describedby="referred-by-hint">
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-rust">Next: sign the waiver</button>
+        <p class="step-small">Trouble with the form? Email <a href="mailto:hello@littleroots.school">hello@littleroots.school</a> and I&rsquo;ll help you finish.</p>
+      </form>
       </div>
-      </div>
-
-      <h2 class="register-steps-title register-after-title">What Happens Next</h2>
-
-      <ol class="register-steps">
-        <li>
-          <span class="step-number" aria-hidden="true">1</span>
-          <div>
-            <h3>Sign the waiver</h3>
-            <p>Jotform emails you our liability waiver right after you send the enrollment form. Please sign it before your first class.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">2</span>
-          <div>
-            <h3>Watch for your welcome email</h3>
-            <p>Within a day or two, you&rsquo;ll get the meeting spot and parking details.</p>
-            <p class="step-small">Don&rsquo;t see it? Check your spam folder and add <a href="mailto:hello@littleroots.school">hello@littleroots.school</a> to your contacts.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">3</span>
-          <div>
-            <h3>Pack your bag</h3>
-            <p>Our <a href="/recommended/">Gear Guide</a> has everything you&rsquo;ll need. Joining in the colder months? See <a href="/cold-weather">Cold and Wet Weather</a> for how we keep warm.</p>
-          </div>
-        </li>
-      </ol>
-
-      <p class="register-perks-more">Have questions? Check out <a href="faq.html">our FAQ</a> or email <a href="mailto:hello@littleroots.school">hello@littleroots.school</a>.</p>
 
     </div>
   </section>
@@ -150,5 +245,6 @@
   </script>
 
   <script src="/js/signup.js" defer></script>
+  <script src="/js/enroll-forms.js" defer></script>
 </body>
 </html>
