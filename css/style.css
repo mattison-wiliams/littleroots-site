@@ -3733,9 +3733,6 @@ summary.gear-start-callout-title::after {
   font-size: 0.9rem;
   color: var(--sage-text);
 }
-.enroll-jump {
-  display: none;
-}
 .enroll-choices {
   padding-top: 26px;
   padding-bottom: 56px;
@@ -3747,29 +3744,13 @@ summary.gear-start-callout-title::after {
   align-items: start; /* each card only as tall as its own words, no empty box */
 }
 .enroll-card {
-  position: relative;
   background-color: var(--sage-light);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
 }
-/* "Most families start here" sits on the top edge of the trial card */
-.enroll-card-tag {
-  position: absolute;
-  top: 0;
-  left: 30px;
-  transform: translateY(-50%);
-  margin: 0;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background-color: var(--forest-green);
-  color: var(--cream);
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
 .enroll-card-body {
-  padding: 30px 30px 28px; /* room under the trial card's tag */
+  padding: 22px 30px 28px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -3929,10 +3910,6 @@ summary.gear-start-callout-title::after {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .enroll-jump {
-    display: block;
-    margin: 0 0 18px;
-  }
   .enroll-cards,
   .enroll-steps,
   .enroll-extras {
@@ -3995,10 +3972,7 @@ summary.gear-start-callout-title::after {
     padding-top: 24px;
   }
   .enroll-card-body {
-    padding: 30px 20px 26px;
-  }
-  .enroll-card-tag {
-    left: 20px;
+    padding: 22px 20px 26px;
   }
   .enroll-card h2 {
     font-size: 1.45rem;
