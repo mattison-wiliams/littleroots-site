@@ -63,9 +63,8 @@
         <li><strong>Wednesdays, 9:30 to 11 AM</strong><span>Rain or shine, year round</span></li>
         <li><strong>McCollum Park</strong><span>In Everett</span></li>
         <li><strong>Ages 1 to 3</strong><span>Welcome until they turn 4</span></li>
-        <li><strong>Up to 15 families</strong><span>A parent or caregiver stays</span></li>
+        <li><strong>Up to 16 families</strong><span>A parent or caregiver stays</span></li>
       </ul>
-      <p class="enroll-jump"><a href="#enroll" class="btn btn-outline register-jump-btn">Already know you&rsquo;re joining? Skip ahead and enroll now.</a></p>
     </div>
   </section>
 
@@ -73,32 +72,57 @@
     <div class="container">
       <div class="enroll-cards">
 
-        <div class="enroll-card enroll-card--trial">
-          <div class="enroll-card-body">
-            <h2 id="trial">Start With a Trial Class</h2>
-            <p class="pay-price">$15 for one morning</p>
-            <p>Most families start by trying one morning with us. If you enroll after, the rest of that month is $24 for each class left, up to $74.</p>
-            <p>Please book by 3 PM Tuesday so I can email you the meeting spot in time.</p>
-            <a href="/book-trial" class="btn btn-rust" rel="nofollow">Book a trial class</a>
-          </div>
-          <img src="images/morning-gathering-story.jpg" alt="A teacher kneeling in the forest, holding up a fall picture book with a skunk on the page while toddlers in rain gear watch" class="enroll-card-photo" width="1000" height="750">
-        </div>
-
         <div class="enroll-card enroll-card--enroll" id="enroll">
           <div class="enroll-card-body">
             <h2 id="pay">Monthly Tuition</h2>
             <p class="pay-price">$99 a month</p>
-            <p>A 90 minute class every Wednesday, year round, <a href="/cold-weather">rain or shine</a>. Over the year, that&rsquo;s under $24 a class.</p>
-            <p>Starting partway through a month? Your first month is just $24 for each class left, up to $74. You&rsquo;ll see exactly what&rsquo;s due before you pay.</p>
-            <p>After your first month, tuition comes out automatically on the 1st, and you stay enrolled month to month until you tell me otherwise. Cancel anytime with two weeks&rsquo; notice before the 1st.</p>
             <form action="/start-tuition" method="post" class="enroll-checkout-form">
               <button type="submit" class="btn btn-rust">Enroll now</button>
             </form>
-            <p class="pay-small">Siblings are $49 a month each, starting on the 1st, so their first partial month is free. You can add them when you pay. Older siblings can tag along for free, or join in fully with their own materials at the sibling price.</p>
-            <p class="pay-small">Right after you pay, you&rsquo;ll fill out a short form about your child and sign our waiver. Payments go through Stripe.</p>
+            <ul class="enroll-card-list">
+              <li><strong>Every Wednesday,</strong> year round, <a href="/cold-weather">rain or shine</a>. Over the year, it works out to under $24 a class.</li>
+              <li><strong>First month:</strong> $24 for each class left, up to $74. You&rsquo;ll see the total before you pay.</li>
+              <li><strong>After that:</strong> tuition comes out automatically on the 1st.</li>
+              <li><strong>Cancel anytime</strong> with two weeks&rsquo; notice before the 1st.</li>
+              <li><strong>Siblings:</strong> $49 a month, and their first partial month is free. Add them when you pay.</li>
+            </ul>
+            <p class="pay-small">Right after you pay, you&rsquo;ll fill out a short form about your child and sign our waiver. Questions about siblings or billing? <a href="/faq.html#faq-cost">See the FAQ</a>.</p>
           </div>
         </div>
 
+        <div class="enroll-side">
+          <div class="enroll-card enroll-card--trial">
+            <div class="enroll-card-body">
+              <h2 id="trial">Start With a Trial Class</h2>
+              <p class="pay-price">$15 for one morning</p>
+              <a href="/book-trial" class="btn btn-rust" rel="nofollow">Book a trial class</a>
+              <ul class="enroll-card-list">
+                <li><strong>Pick your Wednesday</strong> when you book. <a href="#themes">See the upcoming themes</a>.</li>
+                <li><strong>Book by 3 PM Tuesday</strong> so I can email you the meeting spot in time.</li>
+                <li><strong>If you enroll after,</strong> the rest of that month is $24 for each class left, up to $74.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Backup in case the page after paying doesn't open -->
+          <div class="enroll-paid" id="already-paid">
+            <p><strong>Already paid</strong> but didn&rsquo;t land on the form? Pick up here:</p>
+            <p class="enroll-paid-links">
+              <a href="/enrolled.html">Enrollment form<span aria-hidden="true"> &rarr;</span></a>
+              <a href="/trial-booked.html">Trial class form<span aria-hidden="true"> &rarr;</span></a>
+              <a href="/waiver.html">Waiver<span aria-hidden="true"> &rarr;</span></a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="enroll-quote-row">
+        <img src="images/morning-gathering-story.jpg" alt="A teacher kneeling in the forest, holding up a fall picture book with a skunk on the page while toddlers in rain gear watch" class="enroll-quote-photo" width="1000" height="750" loading="lazy">
+        <blockquote class="testimonial testimonial--inline enroll-quote">
+          <p class="testimonial-quote">&ldquo;As always, it&rsquo;s so wonderful to be outside and spend time with so many wonderful parents. Little Roots is definitely a treasure and something we look forward to every week.&rdquo;</p>
+          <footer class="testimonial-attribution">Sarah, former Little Roots parent</footer>
+        </blockquote>
       </div>
 
       <div class="enroll-peek">
@@ -110,11 +134,6 @@
           <img src="images/station-motor-giant-bubbles.jpg" alt="Two toddlers from behind at a giant bubble station, one dipping a rope wand into a bucket while an adult lifts a big bubble" width="800" height="800" loading="lazy">
         </div>
       </div>
-
-      <blockquote class="testimonial testimonial--inline enroll-quote">
-        <p class="testimonial-quote">&ldquo;As always, it&rsquo;s so wonderful to be outside and spend time with so many wonderful parents. Little Roots is definitely a treasure and something we look forward to every week.&rdquo;</p>
-        <footer class="testimonial-attribution">Little Roots parent</footer>
-      </blockquote>
     </div>
   </section>
 
@@ -146,6 +165,7 @@
         <div class="register-payment">
           <div class="payment-option">
             <h3>Planning ahead?</h3>
+            <p>Starting in a later month? You can hold a spot up to two months ahead. See <a href="/faq.html#hold-a-spot">holding a spot in our FAQ</a>.</p>
             <p>A term pass covers three months of classes, paid up front, for less than paying monthly. Spring passes go on sale in February. Already paying monthly? See <a href="/faq.html#term-passes">term passes in our FAQ</a> for how switching works.</p>
             <ul class="term-list">
               <li><strong>Spring</strong><span>March 3 to May 26, 2027</span><span class="term-price">$269, save $28</span></li>
@@ -156,7 +176,7 @@
         </div>
 
         <div class="enroll-extras-side">
-          <details class="faq-item register-themes">
+          <details class="faq-item register-themes" id="themes">
         <summary class="faq-question">What are the themes this winter?</summary>
         <div class="faq-answer">
           <ul class="theme-list">
@@ -173,6 +193,9 @@
           </ul>
         </div>
       </details>
+        </div>
+
+        <div class="enroll-extras-notes">
           <p class="enroll-note">Refer a friend who enrolls, and you&rsquo;ll get $25 off your next month.</p>
           <p class="enroll-note">Have questions? Check out <a href="faq.html">our FAQ</a> or our <a href="/Little-Roots-Family-Handbook.pdf" target="_blank">Family Handbook<span class="sr-only"> (opens in new tab)</span></a>.</p>
         </div>
@@ -235,6 +258,25 @@
       hamburger.classList.toggle('active');
       hamburger.setAttribute('aria-expanded', isOpen);
     });
+
+    // "See the upcoming themes" in the trial card opens the themes dropdown it jumps to
+    const themes = document.getElementById('themes');
+    document.querySelectorAll('a[href="#themes"]').forEach((link) => {
+      link.addEventListener('click', () => { themes.open = true; });
+    });
+    // on computers the themes list is always open (it fills the space next to "Planning ahead?"),
+    // and on phones it opens with a tap
+    const themesSummary = themes.querySelector('summary');
+    const wide = window.matchMedia('(min-width: 900px)');
+    const fitThemes = () => {
+      if (wide.matches) themes.open = true;
+      themes.classList.toggle('is-always-open', wide.matches);
+      themesSummary.tabIndex = wide.matches ? -1 : 0;
+    };
+    fitThemes();
+    wide.addEventListener('change', fitThemes);
+    themesSummary.addEventListener('click', (e) => { if (wide.matches) e.preventDefault(); });
+    if (location.hash === '#themes') themes.open = true;
   </script>
 
   <script src="/js/signup.js" defer></script>

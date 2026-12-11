@@ -23,6 +23,12 @@
 // /trial-paid, which looks up the Wednesday they picked and shows it on
 // trial-booked.html, where they fill out a short form and then sign the waiver.
 //
+// Families who hold a spot for a later month pay their first month ahead with a
+// Stripe payment link the owner emails ("First Month of Tuition, Paid Ahead",
+// which asks which month they're starting). When that payment goes through,
+// /stripe-webhook sets up their $99 a month right away, with the first charge on
+// the 1st after the month they paid for.
+//
 // It needs one setting in Netlify (Site configuration > Environment variables):
 //   STRIPE_SECRET_KEY = a Stripe restricted key with "Checkout Sessions: Write",
 //                       "Subscriptions: Write" and "PaymentIntents: Read"
@@ -56,6 +62,8 @@ const TRIAL_CHOICES = 4; // How many Wednesdays to offer.
 const TIME_ZONE = "America/Los_Angeles";
 const EMAIL = "hello@littleroots.school";
 const FIRST_MONTH = "first-month"; // Marks checkouts that need monthly tuition set up after paying.
+const HOLD = "hold"; // Marks "hold a spot" payments from the payment link the owner emails.
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const WEBHOOK_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
 
 export default async (req) => {
@@ -335,7 +343,8 @@ async function handleStripeEvent(req) {
 
   try {
     const session = await stripeApi(key, "GET", `checkout/sessions/${sessionId}?expand[]=payment_intent`);
-    if (session.metadata?.kind !== FIRST_MONTH || session.payment_status !== "paid") {
+    const kind = session.metadata?.kind;
+    if ((kind !== FIRST_MONTH && kind !== HOLD) || session.payment_status !== "paid") {
       return new Response("Nothing to do.");
     }
     if (!session.customer || !session.payment_intent?.payment_method) {
@@ -345,6 +354,11 @@ async function handleStripeEvent(req) {
     const existing = await stripeApi(key, "GET", `subscriptions?customer=${session.customer}&status=all&limit=100`);
     if (existing.data.some((sub) => sub.metadata?.checkout_session === session.id)) {
       return new Response("Already set up.");
+    }
+
+    if (kind === HOLD) {
+      await stripeApi(key, "POST", "subscriptions", heldSpotSubscription(session), `${HOLD}-${session.id}`);
+      return new Response("Monthly tuition set up for a held spot.");
     }
 
     const siblingChoice = session.custom_fields?.find((field) => field.key === "siblings");
@@ -376,6 +390,34 @@ async function handleStripeEvent(req) {
     console.error(`Could not set up monthly tuition for ${sessionId}:`, error.message);
     return new Response(`Could not set up monthly tuition: ${error.message}`, { status: 500 });
   }
+}
+
+// A family who paid their first month ahead to hold a spot. Their $99 a month
+// starts on the 1st after the month they picked, so that month isn't charged twice.
+// Stripe calls the time before the first charge a "trial". The family never sees
+// that word: they paid on a plain payment page, and there is no checkout page here.
+function heldSpotSubscription(session) {
+  const picked = session.custom_fields?.find((field) => field.key === "startmonth")?.dropdown?.value;
+  const startMonth = MONTHS.indexOf(picked) + 1;
+  if (!startMonth) throw new Error("The payment has no starting month.");
+  const paidOn = pacificDate(new Date(session.created * 1000));
+  const first = { year: startMonth >= paidOn.month ? paidOn.year : paidOn.year + 1, month: startMonth };
+  const billFrom = monthAfter(first);
+  const firstBill = pacificMidnight(billFrom.year, billFrom.month);
+
+  const subscription = {
+    customer: session.customer,
+    items: [{ price: PRICES.monthly, quantity: 1 }],
+    default_payment_method: session.payment_intent.payment_method,
+    description: "Little Roots monthly tuition",
+    metadata: { source: "hold", checkout_session: session.id, first_month: `${monthName(first)} ${first.year}` },
+  };
+  if (firstBill > Date.now() / 1000 + 60) {
+    subscription.trial_end = firstBill;
+  } else {
+    console.error(`The 1st passed before ${session.id} was set up, so the $99 charges now.`);
+  }
+  return subscription;
 }
 
 async function stripeApi(key, method, path, body, idempotencyKey) {
