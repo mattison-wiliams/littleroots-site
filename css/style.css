@@ -3828,7 +3828,7 @@ summary.gear-start-callout-title::after {
   justify-content: center;
   border: 1px solid rgba(122, 154, 109, 0.45);
   border-radius: 14px;
-  padding: 14px 30px;
+  padding: 12px 30px;
   font-size: 0.95rem;
   line-height: 1.5;
 }

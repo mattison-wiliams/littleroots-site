@@ -152,7 +152,7 @@ function checkoutSettings(now, origin, isAutopay) {
         ? `Today you pay $${dollars} for the rest of ${thisMonth}, which has ${classesLeft} ${classesLeft === 1 ? "class" : "classes"} left.`
         : `Today you pay $${dollars} for the rest of ${thisMonth}. That covers all ${classesLeft} classes, since your first month is never more than $74.`;
     message += ` After that, tuition is $99 a month, charged automatically on the 1st, starting ${firstBill}.`;
-    if (hasSibling) message += ` Adding a sibling? Choose how many in the Siblings box. Their $49 a month starts ${firstBill}, so the rest of ${thisMonth} is free for them.`;
+    if (hasSibling) message += ` Adding a sibling? Choose how many under Siblings joining in. Their $49 a month starts ${firstBill}, so the rest of ${thisMonth} is free for them.`;
   } else {
     message = `Nothing is charged today. Your $99 monthly tuition charges automatically on the 1st, starting ${firstBill}.`;
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill} too.`;
