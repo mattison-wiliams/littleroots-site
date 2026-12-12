@@ -19,7 +19,7 @@
 //
 // A third link, /book-trial, is the "Book a trial class" button. It makes a $15
 // checkout page where the family picks their Wednesday (only Wednesdays they can
-// still book: by 3 PM the Tuesday before). After paying, Stripe sends them to
+// still book: by 6 PM the night before). After paying, Stripe sends them to
 // /trial-paid, which looks up the Wednesday they picked and shows it on
 // trial-booked.html, where they fill out a short form and then sign the waiver.
 //
@@ -56,7 +56,9 @@ const REST_OF_MONTH_DOLLARS = { 1: 24, 2: 48, 3: 74 };
 
 // The $15 trial class (the same price as the trial payment link used with the old Jotform booking form).
 const TRIAL_PRICE = "price_1TuzgDHbwRtHJfxFf5cEnnqG"; // Trial Class, $15, one per family
-const TRIAL_CUTOFF_HOUR = 15; // Book by 3 PM the Tuesday before, so the meeting spot email goes out in time.
+// Sign up by 6 PM the night before (Tuesday) to come that Wednesday, so the meeting
+// spot email goes out in time. Used for both trial booking and Enroll now.
+const SIGNUP_CUTOFF_HOUR = 18;
 const TRIAL_CHOICES = 4; // How many Wednesdays to offer.
 
 const TIME_ZONE = "America/Los_Angeles";
@@ -130,16 +132,20 @@ function checkoutSettings(now, origin, isAutopay) {
     firstOfNext = pacificMidnight(next.year, next.month);
   }
 
-  const classesLeft = isAutopay ? 0 : classesLeftThisMonth(today);
+  // After 6 PM on a Tuesday it's too late to join the next morning's class, so
+  // count classes (and the first class) from Wednesday on instead of from today.
+  const countFrom = !isAutopay && isTuesdayAfterCutoff(now) ? { ...today, day: today.day + 1 } : today;
+
+  const classesLeft = isAutopay ? 0 : classesLeftThisMonth(countFrom);
   const chargeToday = classesLeft > 0;
   const tier = Math.min(classesLeft, 3);
   const thisMonth = monthName(today);
   const firstBill = `${monthName(next)} 1`;
   const hasSibling = Boolean(PRICES.sibling);
   const source = isAutopay ? "autopay link" : "website";
-  // The family's first class: the next class Wednesday after today. Shown on the
+  // The family's first class: the next class Wednesday they can still make. Shown on the
   // checkout page and on the welcome page after paying (enrolled.html?first=...).
-  const firstClass = isAutopay ? null : nextClassWednesday(today);
+  const firstClass = isAutopay ? null : nextClassWednesday(countFrom);
 
   let message;
   if (isAutopay) {
@@ -158,7 +164,7 @@ function checkoutSettings(now, origin, isAutopay) {
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill} too.`;
   }
   if (firstClass) message = `Your first class is ${firstClass.label}. ${message}`;
-  message += ` Cancel anytime by email with two weeks’ notice before the 1st. Questions? Email ${EMAIL}.`;
+  message += ` Cancel anytime by email, ideally two weeks before the 1st. Questions? Email ${EMAIL}.`;
 
   const childName = {
     key: "childname",
@@ -285,7 +291,7 @@ function trialSettings(now, origin) {
   };
 }
 
-// The next few class Wednesdays a family can still book (by 3 PM Pacific the Tuesday before).
+// The next few class Wednesdays a family can still book (by 6 PM Pacific the Tuesday before).
 function trialWednesdays(now) {
   const nowSeconds = Math.floor(now.getTime() / 1000);
   const today = pacificDate(now);
@@ -295,7 +301,7 @@ function trialWednesdays(now) {
     const iso = date.toISOString().slice(0, 10);
     if (date.getUTCDay() !== 3 || NO_CLASS_DATES.includes(iso)) continue;
     const tuesday = new Date(date.getTime() - 86400000);
-    const cutoff = pacificTime(tuesday.getUTCFullYear(), tuesday.getUTCMonth() + 1, tuesday.getUTCDate(), TRIAL_CUTOFF_HOUR);
+    const cutoff = pacificTime(tuesday.getUTCFullYear(), tuesday.getUTCMonth() + 1, tuesday.getUTCDate(), SIGNUP_CUTOFF_HOUR);
     if (nowSeconds >= cutoff) continue;
     const label = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" }).format(date);
     found.push({ label, value: iso.replace(/-/g, ""), iso });
@@ -462,6 +468,19 @@ function classesLeftThisMonth({ year, month, day }) {
     if (isWednesday && !NO_CLASS_DATES.includes(date.toISOString().slice(0, 10))) count++;
   }
   return count;
+}
+
+// True from 6 PM Pacific on a Tuesday until midnight.
+function isTuesdayAfterCutoff(now) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: TIME_ZONE,
+    weekday: "short",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const weekday = parts.find((p) => p.type === "weekday").value;
+  const hour = Number(parts.find((p) => p.type === "hour").value);
+  return weekday === "Tue" && hour >= SIGNUP_CUTOFF_HOUR;
 }
 
 function pacificDate(now) {
