@@ -4345,8 +4345,10 @@ summary.gear-start-callout-title::after {
   .home-hero {
     padding: 22px 0 32px;
   }
+  /* the headline fits on one line on phones: the size follows
+     the screen width, up to 2rem */
   .home-hero h1 {
-    font-size: 2rem;
+    font-size: clamp(1.3rem, 6.6vw, 2rem);
     margin-bottom: 12px;
   }
   .home-hero-what {
