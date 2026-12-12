@@ -143,7 +143,7 @@ Simple static HTML/CSS site hosted on Netlify. Netlify publishes whatever is on 
 - Handbook risk assessment: the "Benefits" paragraphs were shortened on pages 21 to 25 so each risk card fits on one page. Page 22 says families can spread out on the trail, but each parent stays with their own child the whole way.
 - Handbook wording: AI-sounding lines were reworded on pages 3, 5 to 9, 12, and 13 (for example "That's the work.", "pretty magical thing", "more than just", "Here's what we do"). Check new handbook text against the banned list above and against the brand kit voice rules (no em dashes, no semicolons, say "enroll" to families).
 - The words "quietly", "land", "carrying", and "say out loud" are only a problem when they sound like an AI habit. Literal uses are fine (for example "sitting quietly" on the FAQ, "carrying sticks", a child who can land safely). Do not flag those.
-- Optional follow-ups the owner has not asked for yet: write "www.littleroots.school" in print pieces like the handbook, and say "enroll" instead of "registration form" in the handbook.
+- Optional follow-up the owner has not asked for yet: write "www.littleroots.school" in print pieces like the handbook. (Saying "enrollment form" instead of "registration form" in the handbook was done December 12, 2026.)
 
 ## Writing tells to avoid
 
