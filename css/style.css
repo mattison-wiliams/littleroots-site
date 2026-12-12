@@ -3188,6 +3188,27 @@ summary.gear-start-callout-title::after {
   margin-top: 18px;
 }
 
+/* Tutoring request form (December 2026): replaced the "Request a free consultation"
+   email link. Netlify collects the answers (form name "tutoring"). */
+.tutor-form-card {
+  background-color: #fff;
+  border-radius: 14px;
+  padding: 34px 32px;
+  margin-top: 28px;
+  text-align: left;
+}
+.tutor-form-card .form-checks {
+  margin: 4px 0 22px;
+}
+.tutor-start .tutor-form-card .btn {
+  margin-top: 4px;
+}
+@media (max-width: 600px) {
+  .tutor-form-card {
+    padding: 26px 18px;
+  }
+}
+
 @media (max-width: 640px) {
   .tutor-intro {
     padding: 36px 0 44px;

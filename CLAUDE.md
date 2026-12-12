@@ -208,6 +208,15 @@ Exception the owner chose to keep: "That's where my love of early childhood firs
 
 - Preview changed pages at phone and computer widths and make sure nothing scrolls sideways on phones.
 
+## Tutoring request form (December 12, 2026)
+
+- The owner wanted the tutoring "Request a free consultation" email link to be a form like the forest school ones. The "Get started" section of `tutoring.html` now has a Netlify form named `tutoring` in a white card (`.tutor-form-card`), and the "Request a free consultation" button at the top of the page jumps down to it (`#get-started`). The "Or email hello@littleroots.school" line under the form stays as a backup.
+- It asks the same things the old email template asked: name, email, phone, child's name, grade (Kindergarten to 8th grade dropdown), what they'd like help with, where to meet (Google Meet, our home, a library, not sure yet), town or neighborhood (optional if online), which of the current openings work (one checkbox each, with its own name like `tuesday_5pm`, because Netlify can drop all but one value when checkboxes share a name), phone call or email for the consultation, and anything else (optional). Ask the owner before adding questions.
+- If the tutoring openings change, update the checkboxes too (they match "Current openings" on the page).
+- After sending, families land on `tutoring-request-sent.html` ("Thanks, I got your request!", noindex, not in the sitemap).
+- The Privacy page lists what the form collects, the Accessibility page lists it with the other built-in forms, and the Health Information Privacy page says tutoring families might share a learning difference, an IEP, or a 504 plan, used only to plan sessions.
+- Netlify only spots a new form when the site is published. After publishing, check that `tutoring` shows up under Forms in Netlify, and that form email notifications cover it.
+
 ## Tutoring page facts
 
 - "5 years in public schools" is correct. It counts student teaching along with Centennial (2 years), subbing (1 year), and math intervention (1 year). Do not flag it as adding up to 4.

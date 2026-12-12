@@ -60,7 +60,7 @@
       <div class="page-head-text">
         <h1>Tutoring with Mattison</h1>
         <p class="tutor-intro-text">I&rsquo;m a Washington-certified K to 8 teacher, and I tutor elementary and middle school kids around Everett. I start by finding where your child is getting stuck, then we work on it one skill at a time, and each month I show you how they&rsquo;ve grown. I can come to your home, meet you at a library, or meet online.</p>
-        <a href="mailto:hello@littleroots.school?subject=Tutoring%20request&amp;body=Your%20name%20and%20phone%20number%3A%0D%0AChild's%20name%20and%20grade%3A%0D%0AWhat%20would%20you%20like%20help%20with?%0D%0AGoogle%20Meet%20or%20in%20person%20(and%20what%20area)?%0D%0ADays%20and%20times%20that%20work%20(Tuesday%20through%20Friday%20around%205%20PM%2C%20Saturday%20mornings%20or%20after%204%20PM)%3A%0D%0APhone%20call%20or%20email%20for%20the%20consultation?%0D%0AAnything%20else%20you'd%20like%20me%20to%20know?%20(optional)%0D%0A" class="btn tutor-top-btn">Request a free consultation</a>
+        <a href="#get-started" class="btn tutor-top-btn">Request a free consultation</a>
         <p class="tutor-top-note">15 minutes by phone or email. No signup fees, no commitment.</p>
       </div>
       <div class="page-head-photo">
@@ -365,8 +365,134 @@
     <div class="container weather-content tutor-start">
       <h2>Get started</h2>
       <p class="weather-text tutor-start-lead">Report cards and parent-teacher conferences often show where a child is having a hard time. Starting now gives you the rest of the school year to work on it.</p>
-      <p class="weather-text">Send me a quick note about your child and what you&rsquo;re hoping for, and I&rsquo;ll get back to you within a day to set up a free 15 minute consultation by phone or email.</p>
-      <a href="mailto:hello@littleroots.school?subject=Tutoring%20request&amp;body=Your%20name%20and%20phone%20number%3A%0D%0AChild's%20name%20and%20grade%3A%0D%0AWhat%20would%20you%20like%20help%20with?%0D%0AGoogle%20Meet%20or%20in%20person%20(and%20what%20area)?%0D%0ADays%20and%20times%20that%20work%20(Tuesday%20through%20Friday%20around%205%20PM%2C%20Saturday%20mornings%20or%20after%204%20PM)%3A%0D%0APhone%20call%20or%20email%20for%20the%20consultation?%0D%0AAnything%20else%20you'd%20like%20me%20to%20know?%20(optional)%0D%0A" class="btn btn-rust">Request a free consultation</a>
+      <p class="weather-text">Tell me a little about your child and what you&rsquo;re hoping for, and I&rsquo;ll get back to you within a day to set up a free 15 minute consultation by phone or email.</p>
+      <div class="tutor-form-card">
+      <form class="lr-form" id="tutoring-form" name="tutoring" method="POST" action="/tutoring-request-sent.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="tutoring">
+        <p hidden><label>Leave this empty if you are a person <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="form-note">Everything is required unless it says optional.</p>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="form-field">
+            <label for="tutor-parent-name">Your name</label>
+            <input type="text" id="tutor-parent-name" name="parent_name" autocomplete="name" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="tutor-email">Email</label>
+              <input type="email" id="tutor-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="tutor-phone">Phone</label>
+              <input type="tel" id="tutor-phone" name="phone" autocomplete="tel" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your child</legend>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="tutor-child-name">Child&rsquo;s name</label>
+              <input type="text" id="tutor-child-name" name="child_name" required>
+            </div>
+            <div class="form-field">
+              <label for="tutor-grade">Grade</label>
+              <select id="tutor-grade" name="grade" required>
+                <option value="">Choose one</option>
+                <option>Kindergarten</option>
+                <option>1st grade</option>
+                <option>2nd grade</option>
+                <option>3rd grade</option>
+                <option>4th grade</option>
+                <option>5th grade</option>
+                <option>6th grade</option>
+                <option>7th grade</option>
+                <option>8th grade</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="tutor-help">What would you like help with?</label>
+            <p class="form-hint" id="tutor-help-hint">A sentence or two is plenty.</p>
+            <textarea id="tutor-help" name="help_with" rows="3" aria-describedby="tutor-help-hint" required></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sessions</legend>
+          <fieldset class="form-checks">
+            <legend>Where would you like to meet?</legend>
+            <div class="form-choice">
+              <input type="radio" id="tutor-where-online" name="where" value="Online with Google Meet" required>
+              <label for="tutor-where-online">Online with Google Meet</label>
+            </div>
+            <div class="form-choice">
+              <input type="radio" id="tutor-where-home" name="where" value="At our home">
+              <label for="tutor-where-home">At our home</label>
+            </div>
+            <div class="form-choice">
+              <input type="radio" id="tutor-where-library" name="where" value="At a library">
+              <label for="tutor-where-library">At a library</label>
+            </div>
+            <div class="form-choice">
+              <input type="radio" id="tutor-where-unsure" name="where" value="Not sure yet">
+              <label for="tutor-where-unsure">Not sure yet</label>
+            </div>
+          </fieldset>
+          <div class="form-field">
+            <label for="tutor-area">What town or neighborhood are you in? <span class="form-optional">(optional if meeting online)</span></label>
+            <input type="text" id="tutor-area" name="area" autocomplete="address-level2">
+          </div>
+          <fieldset class="form-checks">
+            <legend>Which days and times work for you? <span class="form-optional">(check all that work)</span></legend>
+            <div class="form-choice">
+              <input type="checkbox" id="tutor-tue" name="tuesday_5pm" value="Yes">
+              <label for="tutor-tue">Tuesday around 5 PM</label>
+            </div>
+            <div class="form-choice">
+              <input type="checkbox" id="tutor-wed" name="wednesday_5pm" value="Yes">
+              <label for="tutor-wed">Wednesday around 5 PM</label>
+            </div>
+            <div class="form-choice">
+              <input type="checkbox" id="tutor-thu" name="thursday_5pm" value="Yes">
+              <label for="tutor-thu">Thursday around 5 PM</label>
+            </div>
+            <div class="form-choice">
+              <input type="checkbox" id="tutor-fri" name="friday_5pm" value="Yes">
+              <label for="tutor-fri">Friday around 5 PM</label>
+            </div>
+            <div class="form-choice">
+              <input type="checkbox" id="tutor-sat-am" name="saturday_morning" value="Yes">
+              <label for="tutor-sat-am">Saturday morning</label>
+            </div>
+            <div class="form-choice">
+              <input type="checkbox" id="tutor-sat-pm" name="saturday_after_4pm" value="Yes">
+              <label for="tutor-sat-pm">Saturday after 4 PM</label>
+            </div>
+          </fieldset>
+          <fieldset class="form-checks">
+            <legend>For the free consultation, would you like a phone call or email?</legend>
+            <div class="form-choice">
+              <input type="radio" id="tutor-consult-phone" name="consultation" value="Phone call" required>
+              <label for="tutor-consult-phone">Phone call</label>
+            </div>
+            <div class="form-choice">
+              <input type="radio" id="tutor-consult-email" name="consultation" value="Email">
+              <label for="tutor-consult-email">Email</label>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="tutor-else">Anything else you&rsquo;d like me to know? <span class="form-optional">(optional)</span></label>
+          <textarea id="tutor-else" name="anything_else" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-rust">Request a free consultation</button>
+      </form>
+      </div>
       <p class="weather-text tutor-email">Or email <a href="mailto:hello@littleroots.school">hello@littleroots.school</a></p>
     </div>
   </section>
