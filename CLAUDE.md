@@ -216,7 +216,7 @@ Exception the owner chose to keep: "That's where my love of early childhood firs
 - Form email notifications: the owner says they were turned on earlier (December 12, 2026). The Netlify connector can't show or change them, so after the tutoring form is published, send a test request to confirm an email arrives. If notifications were set per form instead of "Any form", she adds `tutoring` in Netlify under Forms, then Form notifications. Netlify sends these from formresponses@netlify.com, so hitting Reply doesn't reach the family. She has to write to the email address in the submission.
 - After sending, families land on `tutoring-request-sent.html` ("Thanks, I got your request!", noindex, not in the sitemap).
 - The Privacy page lists what the form collects, the Accessibility page lists it with the other built-in forms, and the Health Information Privacy page says tutoring families might share a learning difference, an IEP, or a 504 plan, used only to plan sessions.
-- Netlify only spots a new form when the site is published. After publishing, check that `tutoring` shows up under Forms in Netlify, and that form email notifications cover it.
+- Published December 12, 2026. Netlify only spots a new form when the site is published, so check that `tutoring` shows up under Forms in Netlify, and that form email notifications cover it.
 
 ## Tutoring page facts
 
