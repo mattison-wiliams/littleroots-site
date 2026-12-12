@@ -34,7 +34,14 @@
 //                       "Subscriptions: Write" and "PaymentIntents: Read"
 // And in Stripe (Developers > Webhooks): an endpoint for
 //   https://littleroots.school/stripe-webhook
-// with the events checkout.session.completed and checkout.session.async_payment_succeeded.
+// with the events checkout.session.completed, checkout.session.async_payment_succeeded
+// and customer.subscription.updated.
+//
+// Families cancel on their billing page (Stripe's customer portal, set up in the
+// Stripe Dashboard). Stripe's cancel button always stops at the end of the month
+// they've paid for. The rule is "cancel by the 15th to stop before next month", so
+// when a family cancels after the 15th, /stripe-webhook moves their last day one
+// month later (see applyCancelRule below).
 //
 // No packages or build step. Netlify runs this file as is.
 
@@ -67,6 +74,8 @@ const FIRST_MONTH = "first-month"; // Marks checkouts that need monthly tuition 
 const HOLD = "hold"; // Marks "hold a spot" payments from the payment link the owner emails.
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const WEBHOOK_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
+const SUBSCRIPTION_UPDATED = "customer.subscription.updated";
+const CANCEL_BY_DAY = 15; // Cancel by the 15th (Pacific time) to stop before next month.
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -164,7 +173,7 @@ function checkoutSettings(now, origin, isAutopay) {
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill} too.`;
   }
   if (firstClass) message = `Your first class is ${firstClass.label}. ${message}`;
-  message += ` Cancel anytime by email, ideally two weeks before the 1st. Questions? Email ${EMAIL}.`;
+  message += ` Cancel anytime online. To stop before next month, cancel by the 15th. Questions? Email ${EMAIL}.`;
 
   const childName = {
     key: "childname",
@@ -342,6 +351,8 @@ async function handleStripeEvent(req) {
   } catch {
     return new Response("Bad request.", { status: 400 });
   }
+  if (event?.type === SUBSCRIPTION_UPDATED) return applyCancelRule(event?.data?.object?.id);
+
   const sessionId = event?.data?.object?.id;
   if (!WEBHOOK_EVENTS.includes(event?.type) || !/^cs_(live|test)_\w+$/.test(sessionId || "")) {
     return new Response("Nothing to do.");
@@ -402,6 +413,62 @@ async function handleStripeEvent(req) {
     console.error(`Could not set up monthly tuition for ${sessionId}:`, error.message);
     return new Response(`Could not set up monthly tuition: ${error.message}`, { status: 500 });
   }
+}
+
+// A family canceled (on their billing page, or the owner canceled for them).
+// Stripe stops a canceled subscription at the end of the month they've paid for.
+// If they canceled after the 15th, move that one month later, so next month is
+// their last. Like the checkout messages above, this looks the subscription up in
+// Stripe itself instead of trusting what was sent here.
+async function applyCancelRule(subscriptionId) {
+  if (!/^sub_\w+$/.test(subscriptionId || "")) return new Response("Nothing to do.");
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) {
+    console.error("STRIPE_SECRET_KEY is not set in Netlify.");
+    return new Response("Not set up yet.", { status: 500 });
+  }
+  try {
+    const subscription = await stripeApi(key, "GET", `subscriptions/${subscriptionId}`);
+    const change = cancelRuleChange(subscription);
+    if (!change) return new Response("Nothing to do.");
+    await stripeApi(key, "POST", `subscriptions/${subscription.id}`, {
+      cancel_at: change.cancelAt,
+      metadata: { cancel_rule: change.month },
+    });
+    return new Response("Canceled after the 15th, so next month is their last.");
+  } catch (error) {
+    // Stripe tries again for a few days and emails the owner if this keeps failing.
+    console.error(`Could not apply the 15th rule to ${subscriptionId}:`, error.message);
+    return new Response(`Could not apply the 15th rule: ${error.message}`, { status: 500 });
+  }
+}
+
+// Works out whether the 15th rule changes this subscription's last day.
+// Returns { cancelAt, month } if it does, or null if it doesn't.
+function cancelRuleChange(subscription) {
+  if (!["active", "trialing", "past_due"].includes(subscription.status)) return null;
+  if (!subscription.cancel_at || !subscription.canceled_at) return null;
+  // Only Little Roots monthly tuition.
+  const prices = (subscription.items?.data || []).map((item) => item.price?.id);
+  if (!prices.some((price) => price && (price === PRICES.monthly || price === PRICES.sibling))) return null;
+
+  // When they canceled, in Pacific time. By the 15th, the end of this month stands.
+  const asked = pacificDate(new Date(subscription.canceled_at * 1000));
+  if (asked.day <= CANCEL_BY_DAY) return null;
+  // Already moved for a cancel this month. This also means that if the owner moves
+  // the date back herself (to let a family off the rule), it stays where she put it.
+  const month = `${asked.year}-${String(asked.month).padStart(2, "0")}`;
+  if (subscription.metadata?.cancel_rule === month) return null;
+
+  // Only when it's set to end on the coming 1st (Stripe's end of the paid month).
+  const next = monthAfter(asked);
+  if (Math.abs(subscription.cancel_at - pacificMidnight(next.year, next.month)) > 36 * 3600) return null;
+
+  // One month later, at the same time of day Stripe bills, so the last month is a full $99.
+  const end = new Date(subscription.cancel_at * 1000);
+  if (end.getUTCDate() > 28) return null;
+  const later = Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, end.getUTCDate(), end.getUTCHours(), end.getUTCMinutes(), end.getUTCSeconds());
+  return { cancelAt: Math.floor(later / 1000), month };
 }
 
 // A family who paid their first month ahead to hold a spot. Their $99 a month

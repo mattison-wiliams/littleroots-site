@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuition Canceled | Little Roots Forest School</title>
+  <meta name="description" content="Your Little Roots tuition is canceled.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="/" class="logo"><img src="images/logo.png" alt="Little Roots Forest School logo" class="logo-img">Little Roots <span>School</span></a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="approach.html">Our Approach</a></li>
+          <li><a href="stations.html">Stations</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="/recommended/">Gear Guide</a></li>
+          <li><a href="/tutoring.html">Tutoring</a></li>
+          <li><a href="register.html" class="nav-enroll">Enroll</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+  <section class="hero">
+    <div class="container">
+      <h1>Thank you for being part of Little Roots</h1>
+      <p class="subtitle">Your tuition is canceled. If you canceled by the 15th, this month is your last, and you won&rsquo;t be charged again. If you canceled after the 15th, you&rsquo;ll be charged once more on the 1st, and next month is your last. You&rsquo;re welcome in class every Wednesday until then.</p>
+      <p class="subtitle">We&rsquo;d love to have you back. If there&rsquo;s a spot open when you&rsquo;re ready, you can enroll again on the <a href="register.html">Enroll page</a>.</p>
+      <p class="subtitle">Questions? Email me at <a href="mailto:hello@littleroots.school">hello@littleroots.school</a>.</p>
+      <a href="/" class="btn">Back to the homepage</a>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-tagline">See you in the forest.</p>
+      <p class="footer-details">Wednesdays &middot; 9:30&ndash;11:00 AM &middot; McCollum Park, Everett, WA</p>
+      <div class="footer-signup">
+        <p id="signup-heading">Want news about openings and new classes?</p>
+        <form class="signup-form" name="email-list" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="signup-heading">
+          <input type="hidden" name="form-name" value="email-list">
+          <p hidden><label>Leave this empty if you are a person <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="signup-field">
+            <label for="signup-name">Name</label>
+            <input type="text" id="signup-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="signup-field">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-rust">Join our email list</button>
+        </form>
+        <p class="signup-status" role="status"></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/approach.html">Our Approach</a>
+        <a href="/stations.html">Stations</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/recommended/">Gear Guide</a>
+        <a href="/cold-weather">Cold Weather</a>
+        <a href="/tutoring.html">Tutoring</a>
+        <a href="/register.html">Enroll</a>
+        <a href="/accessibility.html">Accessibility</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/health-privacy.html">Health Information Privacy</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/littleroots.school?igsh=dWMxcGVlbmdjeDEy&amp;utm_source=qr" target="_blank" rel="noopener">Instagram <span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://www.facebook.com/share/18MWNXAKoz/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook <span class="sr-only">(opens in new tab)</span></a>
+        <a href="mailto:hello@littleroots.school">hello@littleroots.school</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Little Roots Forest School</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
+
+  <script src="/js/signup.js" defer></script>
+</body>
+</html>
