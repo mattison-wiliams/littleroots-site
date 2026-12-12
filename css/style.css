@@ -3188,6 +3188,27 @@ summary.gear-start-callout-title::after {
   margin-top: 18px;
 }
 
+/* Tutoring request form (December 2026): replaced the "Request a free consultation"
+   email link. Netlify collects the answers (form name "tutoring"). */
+.tutor-form-card {
+  background-color: #fff;
+  border-radius: 14px;
+  padding: 34px 32px;
+  margin-top: 28px;
+  text-align: left;
+}
+.tutor-form-card .form-checks {
+  margin: 4px 0 22px;
+}
+.tutor-start .tutor-form-card .btn {
+  margin-top: 4px;
+}
+@media (max-width: 600px) {
+  .tutor-form-card {
+    padding: 26px 18px;
+  }
+}
+
 @media (max-width: 640px) {
   .tutor-intro {
     padding: 36px 0 44px;
@@ -4345,8 +4366,10 @@ summary.gear-start-callout-title::after {
   .home-hero {
     padding: 22px 0 32px;
   }
+  /* the headline fits on one line on phones: the size follows
+     the screen width, up to 2rem */
   .home-hero h1 {
-    font-size: 2rem;
+    font-size: clamp(1.3rem, 6.6vw, 2rem);
     margin-bottom: 12px;
   }
   .home-hero-what {
@@ -4475,6 +4498,29 @@ summary.gear-start-callout-title::after {
 }
 .tl-detail {
   padding-top: 6px;
+}
+/* each step's photos sit in the empty space under its time, on the left of
+   the line, and only show while that step is open */
+.tl-time .tl-photos {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+.tl-item:has(> .tl-body > .tl-details[open]) .tl-photos {
+  display: grid;
+}
+/* on bigger screens the time column is wider, so the photos can be too */
+@media (min-width: 768px) {
+  #morning .timeline {
+    max-width: 720px;
+  }
+  #morning .tl-item {
+    grid-template-columns: 130px 1fr;
+  }
+  .tl-time .tl-photos {
+    gap: 10px;
+  }
 }
 
 /* tall photo of a person in a square tile: keep the face and hands in view */
