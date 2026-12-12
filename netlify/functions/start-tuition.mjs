@@ -137,6 +137,9 @@ function checkoutSettings(now, origin, isAutopay) {
   const firstBill = `${monthName(next)} 1`;
   const hasSibling = Boolean(PRICES.sibling);
   const source = isAutopay ? "autopay link" : "website";
+  // The family's first class: the next class Wednesday after today. Shown on the
+  // checkout page and on the welcome page after paying (enrolled.html?first=...).
+  const firstClass = isAutopay ? null : nextClassWednesday(today);
 
   let message;
   if (isAutopay) {
@@ -154,7 +157,8 @@ function checkoutSettings(now, origin, isAutopay) {
     message = `Nothing is charged today. Your $99 monthly tuition charges automatically on the 1st, starting ${firstBill}.`;
     if (hasSibling) message += ` Adding a sibling? Their $49 a month starts ${firstBill} too.`;
   }
-  message += ` Cancel anytime with two weeks’ notice before the 1st. Questions? Email ${EMAIL}.`;
+  if (firstClass) message = `Your first class is ${firstClass.label}. ${message}`;
+  message += ` Cancel anytime by email with two weeks’ notice before the 1st. Questions? Email ${EMAIL}.`;
 
   const childName = {
     key: "childname",
@@ -167,7 +171,9 @@ function checkoutSettings(now, origin, isAutopay) {
     custom_text: { submit: { message } },
     // An hour to finish, but always done at least 5 minutes before the 1st.
     expires_at: nowSeconds + Math.min(3600, Math.max(1800, firstOfNext - nowSeconds - 300)),
-    success_url: isAutopay ? `${origin}/autopay-done.html` : `${origin}/enrolled.html`,
+    success_url: isAutopay
+      ? `${origin}/autopay-done.html`
+      : `${origin}/enrolled.html${firstClass ? `?first=${firstClass.iso}` : ""}`,
     cancel_url: isAutopay ? `${origin}/` : `${origin}/register.html#enroll`,
   };
 
@@ -432,6 +438,18 @@ async function stripeApi(key, method, path, body, idempotencyKey) {
   const data = await response.json();
   if (!response.ok) throw new Error(`Stripe said ${response.status}: ${data.error?.message || "no reason given"}`);
   return data;
+}
+
+// The next class Wednesday after today (not counting today), skipping NO_CLASS_DATES.
+function nextClassWednesday({ year, month, day }) {
+  for (let d = day + 1; d <= day + 70; d++) {
+    const date = new Date(Date.UTC(year, month - 1, d));
+    const iso = date.toISOString().slice(0, 10);
+    if (date.getUTCDay() !== 3 || NO_CLASS_DATES.includes(iso)) continue;
+    const label = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" }).format(date);
+    return { iso, label };
+  }
+  return null;
 }
 
 // Classes after today (not counting today) in today's month, Pacific time.
